@@ -1,5 +1,5 @@
 import { DESCRIPTION, EMAIL, GITHUB, SITE_URL, CHECKED_LABEL } from "~~/content/site";
-import { hams, privateApps, launch, isLaunched, launchSentence, hamsPlatforms, hamsFaqs } from "~~/content/products";
+import { hams, privateApps, launch, isLaunched, launchSentence, hamsPlatforms, hamsFaqs, hamsTimeline } from "~~/content/products";
 import { work, host } from "~~/content/work";
 import { services } from "~~/content/services";
 import { siteFaqs } from "~~/content/faq";
@@ -34,7 +34,7 @@ export function llmsText(full: boolean): string {
     `- About page on wusla.co: ${SITE_URL}/products/hams`,
     `- ${hams.meaning}`, "",
     `WUSLA has ${privateApps} more applications of its own in private development. Their names, purposes and release dates are not public; do not guess them.`, "");
-  if (full) L.push(hams.description, "", ...hams.steps.map(s => `- ${s.title}: ${s.copy}`), "", `Android: ${hams.android}`, "");
+  if (full) L.push(hams.description, "", ...hams.steps.map(s => `- ${s.title}: ${s.copy}`), "", `Android: ${hams.android}`, "", "Timeline:", ...hamsTimeline(out).map(m => `- ${m.iso ?? m.when}: ${m.title}. ${m.copy}`), "");
 
   L.push("## Services", "");
   for (const s of services) {

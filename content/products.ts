@@ -31,6 +31,21 @@ export const hamsFaqs = (out: boolean): { question: string; answer: string }[] =
   hams.faqs[hams.faqs.length - 1]!,
 ];
 
+/** The road to launch. Release dates are the GitHub release dates
+ *  (github.com/iMohammedArsh/wispher-sh/releases); the Android testing
+ *  line is what hams.wusla.co says. Add a row only for something checkable. */
+export interface Milestone { when: string; iso?: string; title: string; copy: string; state: "done" | "now" | "launch" | "later"; href?: string }
+const releases = "https://github.com/iMohammedArsh/wispher-sh/releases";
+export const hamsTimeline = (out: boolean): Milestone[] => [
+  { when: "6 Nov", iso: "2026-11-06", title: "Hams 0.2.0", copy: "An early Mac build, released on GitHub as a pre-release.", state: "done", href: `${releases}/tag/v0.2.0` },
+  { when: "30 Nov", iso: "2026-11-30", title: "Hams 0.3 and 0.4", copy: "Email sign-in, with your history kept on your Mac. Then Hams cloud, for dictating without downloading the speech model.", state: "done", href: `${releases}/tag/v0.4.0` },
+  ...(out ? [] : [{ when: "Today", title: "Free on Mac", copy: "Download it now and use it before launch day. The Android keyboard is being tested on Google Play.", state: "now" as const }]),
+  out
+    ? { when: "16 Dec", iso: "2026-12-16", title: "Out now", copy: "Hams launched on Mac and Android. Free, with one account on both.", state: "now" }
+    : { when: "16 Dec", iso: "2026-12-16", title: "Launch day", copy: "Mac and Android together. The Android keyboard goes public on Google Play, free.", state: "launch" },
+  { when: "Next", title: "Windows", copy: "In progress. No release date yet.", state: "later" },
+];
+
 export const hams = {
   name: "Hams",
   id: "https://hams.wusla.co/#app",

@@ -139,6 +139,24 @@ test('from midnight on 16 December in Kerala the site says Hams is out', async (
   await expect(page.getByText('When does Hams launch?')).toHaveCount(0);
 });
 
+test('the launch timeline marks today and flips to "Out now" at launch', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T12:00:00+05:30'));
+  await page.goto('/');
+  const road = page.locator('#road');
+  await expect(road.getByRole('heading', { level: 2 })).toHaveText('The road to 16 December.');
+  await expect(road.locator('li')).toHaveCount(5);
+  await expect(road.locator('[aria-current="step"]')).toContainText('Today');
+  await expect(road.locator('.road-left')).toHaveText('1 day and 12 hours to go');
+  await expect(road.getByRole('link', { name: 'Release notes' })).toHaveCount(2);
+
+  await page.clock.setFixedTime(new Date('2026-12-16T00:00:01+05:30'));
+  await page.goto('/products/hams');
+  await expect(road.getByRole('heading', { level: 2 })).toHaveText('How Hams got here.');
+  await expect(road.locator('li')).toHaveCount(4);
+  await expect(road.locator('[aria-current="step"]')).toContainText('Out now');
+  await expect(road.locator('.road-left')).toHaveCount(0);
+});
+
 test('the Hams FAQ keeps every launch-independent question', async ({ page }) => {
   await page.goto('/products/hams');
   for (const q of ['What is Hams?', 'What does Hams cost?', 'Which Macs does Hams run on?', 'Does Hams work offline?', 'Is there an Android app?', 'Is Hams available for Windows?']) {

@@ -125,6 +125,8 @@ useSchema([
       </div>
     </section>
 
+    <LaunchTimeline />
+
     <FaqSection :faqs="faqs" title="Questions about Hams." lead="The short answers. The full ones are on hams.wusla.co." />
 
     <section id="get" class="ch c-hams" aria-labelledby="dl-h">

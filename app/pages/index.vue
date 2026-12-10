@@ -23,6 +23,7 @@ useSchema([{ "@type": "WebPage", "@id": "https://wusla.co/#home", url: "https://
 <template>
   <div>
     <HomeLaunch />
+    <LaunchTimeline />
     <HomeHams />
     <HomeStudio />
     <HomeWork />

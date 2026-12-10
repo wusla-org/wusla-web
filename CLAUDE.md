@@ -82,6 +82,11 @@ node scripts/og-images.mjs   # the home share image's chip becomes "Out now"
 npm run deploy
 ```
 
+`LaunchTimeline.vue` (home, under the hero, and the Hams page) renders
+`hamsTimeline(out)`: dated rows come from the GitHub releases of Hams, the
+"Today" row disappears at launch and 16 Dec becomes "Out now". Add a row
+only for a release or date that can be checked.
+
 Commit the regenerated `public/og/launch.png`. When the Google Play URL is
 known, set `hams.androidUrl` (it points at `hams.wusla.co/#android` until
 then). The `/services/mobile-apps` copy says "on Google Play from 16
