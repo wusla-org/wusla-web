@@ -10,7 +10,7 @@ usePageSeo({
 const route = useRoute();
 const q = (k: string) => (typeof route.query[k] === "string" ? (route.query[k] as string) : "");
 const stageFromHome: Record<string, string> = { idea: "idea", designs: "design", product: "working", system: "rebuild" };
-const serviceName = findService(q("service"))?.name ?? "";
+const serviceName = ref("");
 
 const step = ref(0);
 const submissionStatus = ref<"idle" | "sending" | "success" | "error">("idle");
@@ -27,8 +27,14 @@ const brief = reactive({
   company: "",
   reference: "",
 });
-brief.email = q("email").slice(0, 254);
-brief.stage = stageFromHome[q("stage")] ?? "";
+/* /start is prerendered without a query string, so the prefill from
+   ?email, ?stage and ?service (the home contact band, the starting-point
+   tabs and the service pages) is applied in the browser. */
+onMounted(() => {
+  serviceName.value = findService(q("service"))?.name ?? "";
+  brief.email ||= q("email").slice(0, 254);
+  brief.stage ||= stageFromHome[q("stage")] ?? "";
+});
 
 const steps = [
   { short: "The opportunity", prompt: "Tell us what should exist." },
@@ -110,7 +116,7 @@ function projectMessage() {
     `What we want to create or improve:\n${brief.project.trim()}`,
     "",
     `Kind of work: ${labelFor(intentOptions, brief.intent)}`,
-    `Service of interest: ${serviceName || "Not specified"}`,
+    `Service of interest: ${serviceName.value || "Not specified"}`,
     `Current stage: ${labelFor(stageOptions, brief.stage)}`,
     `Preferred timing: ${labelFor(timingOptions, brief.timing)}`,
     `Investment context: ${brief.budget.trim() || "Not shared"}`,
@@ -129,7 +135,7 @@ async function submitBrief() {
       body: {
         name: brief.name.trim(),
         email: brief.email.trim(),
-        service: serviceName || labelFor(intentOptions, brief.intent),
+        service: serviceName.value || labelFor(intentOptions, brief.intent),
         message: projectMessage(),
       },
     });

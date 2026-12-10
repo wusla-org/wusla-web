@@ -26,7 +26,8 @@
     "deploy": "nuxt build && wrangler deploy",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:serve": "wrangler dev --port 3100 --ip 127.0.0.1"
   },
   "dependencies": {
     "@nuxtjs/robots": "^5.2.6",
