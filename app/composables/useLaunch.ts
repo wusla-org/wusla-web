@@ -4,8 +4,11 @@ import { launch, isLaunched } from "~~/content/products";
  *  page hydrates without a mismatch) and is corrected once mounted; the
  *  numbers stay empty until then, so a prerendered page never shows a
  *  countdown frozen at build time. */
+/** Just whether Hams is out: no timer. Shared with useLaunch(), which keeps it current. */
+export const useLaunched = () => useState("hams-launched", () => isLaunched());
+
 export function useLaunch() {
-  const out = useState("hams-launched", () => isLaunched());
+  const out = useLaunched();
   const t = reactive({ ready: false, days: 0, hours: 0, minutes: 0, seconds: 0 });
   const target = Date.parse(launch.at);
   let id: ReturnType<typeof setInterval> | undefined;

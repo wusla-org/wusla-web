@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { hams, privateApps } from "~~/content/products";
+import { hams, privateApps, hamsPlatforms, hamsFaqs } from "~~/content/products";
 
 const { out, t, launch } = useLaunch();
-const platforms = computed(() => (out.value ? hams.platformsLaunched : hams.platforms));
+const platforms = computed(() => hamsPlatforms(out.value));
+const faqs = computed(() => hamsFaqs(out.value));
 const copied = ref(false);
 async function copyCommand() {
   try {
@@ -16,7 +17,7 @@ async function copyCommand() {
 usePageSeo({
   title: "Hams by WUSLA · Free voice typing for Mac and Android",
   absoluteTitle: true,
-  description: "Hams is free voice typing for Mac and Android, launching 16 December 2026. Hold a key, talk, and clean text lands in the app you were using. The speech model runs on your device.",
+  description: `Hams is free voice typing for Mac and Android, ${out.value ? "out now" : "launching 16 December 2026"}. Hold a key, talk, and clean text lands in the app you were using. The speech model runs on your device.`,
   image: "/og/hams.png",
 });
 
@@ -102,7 +103,7 @@ useSchema([
       <div class="g">
         <div class="split-h rv">
           <h2 id="priv-h" class="h2-s">What leaves your Mac.</h2>
-          <p>Four things, and none of them is what you say. {{ hams.meaning }}</p>
+          <p>Four things. Your voice isn't one of them unless you choose Hams cloud. {{ hams.meaning }}</p>
         </div>
         <dl class="split-b facts-tbl rv">
           <div v-for="p in hams.privacy" :key="p.what"><dt>{{ p.what }}</dt><dd>{{ p.where }}</dd></div>
@@ -124,7 +125,7 @@ useSchema([
       </div>
     </section>
 
-    <FaqSection :faqs="hams.faqs" title="Questions about Hams." lead="The short answers. The full ones are on hams.wusla.co." />
+    <FaqSection :faqs="faqs" title="Questions about Hams." lead="The short answers. The full ones are on hams.wusla.co." />
 
     <section id="get" class="ch c-hams" aria-labelledby="dl-h">
       <div class="g">

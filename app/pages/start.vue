@@ -9,7 +9,7 @@ usePageSeo({
 
 const route = useRoute();
 const q = (k: string) => (typeof route.query[k] === "string" ? (route.query[k] as string) : "");
-const stageFromHome: Record<string, string> = { idea: "idea", designs: "design", product: "working", system: "rebuild" };
+const stageFromHome = new Map([["idea", "idea"], ["designs", "design"], ["product", "working"], ["system", "rebuild"]]);
 const serviceName = ref("");
 
 const step = ref(0);
@@ -33,7 +33,7 @@ const brief = reactive({
 onMounted(() => {
   serviceName.value = findService(q("service"))?.name ?? "";
   brief.email ||= q("email").slice(0, 254);
-  brief.stage ||= stageFromHome[q("stage")] ?? "";
+  brief.stage ||= stageFromHome.get(q("stage")) ?? "";
 });
 
 const steps = [

@@ -38,7 +38,7 @@ const s = (slug: string) => by[slug]!;
     </NuxtLink>
     <NuxtLink class="tile rv" to="/services/product-design">
       <div class="art t-em"><div class="flow" aria-hidden="true"><span><i /><i /><i /></span><b>→</b><span><i /><i /><i /><i /></span><b>→</b><span><i /><i /></span></div></div>
-      <h3>{{ s("product-design").name }}</h3><p>Flows tested before code is written.</p>
+      <h3>{{ s("product-design").name }}</h3><p>Flows you can try before code is written.</p>
     </NuxtLink>
   </div>
 </template>

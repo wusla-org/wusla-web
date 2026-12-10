@@ -44,11 +44,13 @@ await out("hams", sharp(Buffer.from(card({ bg: C.hams, fg: C.bone, accent: C.min
   .composite([{ input: icon, left: W - 72 - 150, top: 72 }]));
 
 // Home: the launch.
-const { launch } = await import("../content/products.ts");
+// Run again on launch day: the chip reads "Out now" once isLaunched() is true. `npm run build` doesn't run this script.
+const { launch, isLaunched } = await import("../content/products.ts");
+const chip = isLaunched() ? `Out now · ${launch.what}` : `Launching ${launch.short} · ${launch.what}`;
 const launchCard = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${C.hams}"/>
-  <rect x="72" y="72" width="${(`Launching ${launch.short} · Mac and Android`).length * 12.4 + 64}" height="48" fill="${C.mint}" opacity=".14"/>
+  <rect x="72" y="72" width="${chip.length * 12.4 + 64}" height="48" fill="${C.mint}" opacity=".14"/>
   <circle cx="96" cy="96" r="8" fill="${C.mint}"/>
-  <text x="116" y="105" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="${C.mint}">${esc(`Launching ${launch.short} · Mac and Android`)}</text>
+  <text x="116" y="105" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="${C.mint}">${esc(chip)}</text>
   <text x="72" y="280" ${font} font-size="140" letter-spacing="-6" fill="${C.mint}">You talk.</text>
   <text x="72" y="410" ${font} font-size="140" letter-spacing="-6" fill="${C.bone}">Hams types.</text>
   <rect x="72" y="${H - 104}" width="1056" height="2" fill="${C.bone}" opacity=".18"/>

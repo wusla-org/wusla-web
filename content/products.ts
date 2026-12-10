@@ -11,6 +11,26 @@ export const launch = {
 };
 export const isLaunched = (now = Date.now()) => now >= Date.parse(launch.at);
 
+/* Everything below that mentions the launch takes `out` (launched or not):
+   pages pass the hydrated launch state from useLaunch(), and build-time
+   outputs (llms.txt, schema, share images) pass isLaunched(), so a rebuild
+   on or after launch day says "out now" everywhere. */
+export const launchSentence = (out: boolean) => out
+  ? `Hams launched on ${launch.what} on ${launch.date}.`
+  : `Hams launches on ${launch.what} on ${launch.date}.`;
+export const hamsPlatforms = (out: boolean) => (out ? hams.platformsLaunched : hams.platforms);
+export const hamsFaqs = (out: boolean): { question: string; answer: string }[] => [
+  hams.faqs[0]!,
+  out
+    ? { question: "When did Hams launch?", answer: `${launchSentence(true)} The Mac app is free to download from hams.wusla.co, and the Android keyboard is on Google Play.` }
+    : { question: "When does Hams launch?", answer: `${launchSentence(false)} The Mac app is already free to download from hams.wusla.co; the Android keyboard arrives on Google Play on launch day.` },
+  ...hams.faqs.slice(1, -2),
+  out
+    ? { question: "Is there an Android app?", answer: "Yes, as a keyboard. Hams for Android is free on Google Play, with the same account as the Mac, and is linked from hams.wusla.co." }
+    : { question: "Is there an Android app?", answer: `Yes, as a keyboard. Hams for Android launches on Google Play on ${launch.date}, the same day as the Mac launch, and is linked from hams.wusla.co.` },
+  hams.faqs[hams.faqs.length - 1]!,
+];
+
 export const hams = {
   name: "Hams",
   id: "https://hams.wusla.co/#app",
@@ -30,7 +50,7 @@ export const hams = {
   price: "Free, with an email sign-in",
   platforms: [
     { name: "Mac", status: "Free download, ready now", live: true },
-    { name: "Android keyboard", status: "On Google Play from 16 December", live: false },
+    { name: "Android keyboard", status: `On Google Play from ${launch.short}`, live: false },
     { name: "Windows", status: "In progress", live: false },
   ] as Platform[],
   platformsLaunched: [
@@ -58,13 +78,12 @@ export const hams = {
     { what: "Update check", where: "GitHub, every 6 hours" },
     { what: "Account", where: "Your email and devices. Nothing you say" },
   ],
+  /** Launch-independent answers; use hamsFaqs(out) for the full list. */
   faqs: [
     { question: "What is Hams?", answer: "Hams is a free voice-typing app for Mac and Android made by WUSLA. Hold a key, talk, and Hams writes clean text, without the ums and false starts, into the app you were using." },
-    { question: "When does Hams launch?", answer: "Hams launches on Mac and Android on 16 December 2026. The Mac app is already free to download from hams.wusla.co; the Android keyboard arrives on Google Play on launch day." },
     { question: "What does Hams cost?", answer: "Hams is free. It asks for an email sign-in so your settings and devices stay together." },
     { question: "Which Macs does Hams run on?", answer: "macOS 12 or later, on Apple Silicon and Intel Macs." },
     { question: "Does Hams work offline?", answer: "Yes. The Whisper speech model runs on your Mac, so once it is downloaded and you are signed in, dictation works without a connection. If you would rather not download the model, you can choose Hams cloud instead." },
-    { question: "Is there an Android app?", answer: "Yes, as a keyboard. Hams for Android launches on Google Play on 16 December 2026, the same day as the Mac launch, and is linked from hams.wusla.co." },
     { question: "Is Hams available for Windows?", answer: "A Windows version is in progress. There is no release date yet." },
   ],
   demos: [

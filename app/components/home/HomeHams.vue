@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { hams } from "~~/content/products";
+import { hams, launch } from "~~/content/products";
 
-const { out, launch } = useLaunch();
+const out = useLaunched();
 const apps = ["Slack", "Mail", "Messages", "Notion", "Cursor", "Linear", "WhatsApp", "Notes"];
 </script>
 

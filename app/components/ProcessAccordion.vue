@@ -12,6 +12,7 @@ const open = ref(0);
       type="button"
       :class="['st', `s${i + 1}`]"
       :aria-expanded="open === i"
+      :aria-label="s.title"
       @click="open = i"
     >
       <span class="nm" aria-hidden="true">{{ s.title }}</span>

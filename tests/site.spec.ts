@@ -109,7 +109,8 @@ test('home is complete without JavaScript', async ({ browser, baseURL }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'You talk. Hams types.' })).toBeVisible();
   await expect(page.locator('main').getByRole('link', { name: 'Download for Mac' }).first()).toHaveAttribute('href', 'https://hams.wusla.co/download');
-  await expect(page.getByText('Launching 16 December on Mac and Android').first()).toBeVisible();
+  // Prerendered HTML carries the launch state of the build: either wording is right.
+  await expect(page.getByText(/^(Launching 16 December|Out now) on Mac and Android$/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Start a project' }).first()).toBeAttached();
   // The work list is server-rendered, not fetched after load.
   for (const [path] of work) await expect(page.locator(`main a[href="${path}"]`).first()).toBeAttached();
@@ -133,9 +134,13 @@ test('from midnight on 16 December in Kerala the site says Hams is out', async (
   await expect(page.locator('main').getByRole('link', { name: 'Get it on Android' }).first()).toBeVisible();
   await page.goto('/work');
   await expect(page.locator('.lb')).toContainText('Hams is out');
+  await page.goto('/products/hams');
+  await expect(page.getByText('When did Hams launch?')).toBeVisible();
+  await expect(page.getByText('When does Hams launch?')).toHaveCount(0);
 });
 
 test('the launch line leads every page except the two that already lead with Hams', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T12:00:00+05:30'));
   for (const path of ['/work', '/services', '/studio', '/start', services[0]!]) {
     await page.goto(path);
     await expect(page.locator('.lb'), path).toContainText('Hams launches 16 December');
@@ -229,7 +234,7 @@ test('crawler files list the site and welcome AI crawlers', async ({ request }) 
   const summary = await llms.text();
   expect(summary).toMatch(/^# WUSLA/);
   expect(summary).toContain('Hams');
-  expect(summary).toContain('Launch: Mac and Android, 16 December 2026');
+  expect(summary).toMatch(/- Launch(ed)?: Mac and Android, 16 December 2026/);
   for (const [, name] of work) expect(summary).toContain(name);
 
   const full = await (await request.get('/llms-full.txt')).text();
@@ -257,6 +262,30 @@ test('the brief opens prefilled from the address', async ({ page }) => {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('textbox', { name: 'Work email' })).toHaveValue('test@example.com');
+});
+
+test('an unknown or inherited ?stage leaves the starting point unset', async ({ page }) => {
+  await page.goto('/start?stage=constructor');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('textbox', { name: 'Describe the product, problem or opportunity' }).fill('We need a useful application for coordinating our workshop bookings.');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByText('A new software product', { exact: true }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.locator('input[name="stage"]:checked')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeDisabled();
+});
+
+test('arrow keys in the starting-point control move from the focused button', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const group = page.getByRole('group', { name: 'What do you have today?' });
+  const buttons = group.getByRole('button');
+  await buttons.nth(1).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(buttons.nth(2)).toBeFocused();
+  await expect(buttons.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowLeft');
+  await expect(buttons.nth(1)).toBeFocused();
 });
 
 async function fillBrief(page: Page) {

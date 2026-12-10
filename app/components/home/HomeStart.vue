@@ -32,7 +32,9 @@ function pick(k: string) {
 
 function onKey(e: KeyboardEvent) {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const i = startingPoints.findIndex(s => s.key === key.value);
+  const buttons = [...(seg.value?.querySelectorAll("button") ?? [])];
+  const focused = buttons.indexOf(e.target as HTMLButtonElement);
+  const i = focused >= 0 ? focused : startingPoints.findIndex(s => s.key === key.value);
   const n = (i + (e.key === "ArrowRight" ? 1 : -1) + startingPoints.length) % startingPoints.length;
   pick(startingPoints[n]!.key);
   nextTick(() => seg.value?.querySelectorAll("button")[n]?.focus());

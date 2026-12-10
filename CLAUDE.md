@@ -63,14 +63,29 @@ Hams" (→ `/products/hams#get`); "Start a project" is a nav link.
 
 Hams launches on Mac and Android on **16 December 2026**. The single
 source is `launch` in `content/products.ts` (`at` is midnight in Kerala,
-`+05:30`). `useLaunch()` drives the home countdown, the Hams page chip and
-`LaunchBar` (the mint line above the header on every page except `/` and
-`/products/hams`). From `launch.at` they switch to "Out now" in the browser
-by themselves, and `hams.platformsLaunched` replaces `hams.platforms`.
-Prerendered HTML, `llms.txt` and JSON-LD still say "launching" until the
-site is rebuilt, so redeploy once on launch day. When the Google Play URL is
+`+05:30`). Every piece of copy that mentions the launch takes a launched
+flag instead of hard-coding a tense: `launchSentence(out)`,
+`hamsPlatforms(out)`, `hamsFaqs(out)` and `siteFaqs(out)`.
+
+- Pages get the flag from `useLaunched()` (or `useLaunch()`, which adds the
+  countdown). It starts from the server render, so hydration matches, and
+  flips in the browser at `launch.at`. The home countdown, the Hams page,
+  the FAQs and `LaunchBar` (the mint line above the header on every page
+  except `/` and `/products/hams`) all switch to "Out now" by themselves.
+- Build-time outputs (prerendered HTML, page descriptions, FAQ JSON-LD,
+  `llms.txt`) call `isLaunched()` when they're generated.
+
+**Launch-day procedure (on or after 16 December):**
+
+```bash
+node scripts/og-images.mjs   # the home share image's chip becomes "Out now"
+npm run deploy
+```
+
+Commit the regenerated `public/og/launch.png`. When the Google Play URL is
 known, set `hams.androidUrl` (it points at `hams.wusla.co/#android` until
-then).
+then). The `/services/mobile-apps` copy says "on Google Play from 16
+December 2026", which stays true after launch.
 
 ### Content
 

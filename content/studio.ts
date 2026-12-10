@@ -8,7 +8,7 @@ export const startingPoints = [
 
 export const workingSteps = [
   { title: "Define", copy: "Understand the people, the problem, and what a useful first result looks like.", output: "A shared direction" },
-  { title: "Design", copy: "Make the experience tangible. Test the important decisions before building around them.", output: "A working prototype" },
+  { title: "Design", copy: "Make the experience tangible. Settle the important decisions in a prototype before building around them.", output: "A working prototype" },
   { title: "Build", copy: "Bring design and engineering together in focused, reviewable releases.", output: "Software you can use" },
   { title: "Improve", copy: "Learn from real use and decide what deserves attention next.", output: "A considered next step" },
 ];

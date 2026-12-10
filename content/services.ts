@@ -40,7 +40,7 @@ export const services: Service[] = [
     faqs: [
       { question: "What do you build web applications with?", answer: "Usually TypeScript with Vue/Nuxt or React/Next.js on the front end, Node.js on the server, and a managed database. We choose the stack with you, based on who will maintain it." },
       { question: "Can you work on an existing web app?", answer: "Yes. We start with a review of the code and the experience, then propose staged improvements or a rebuild plan, whichever costs you less over time." },
-      { question: "Do web apps work on phones?", answer: "Everything we build is designed for phone screens first and tested on real devices. If you need an installable app as well, see our mobile app work." },
+      { question: "Do web apps work on phones?", answer: "Everything we build is designed for phone screens first. If you need an installable app as well, see our mobile app work." },
       ownership,
     ],
   },
@@ -49,9 +49,9 @@ export const services: Service[] = [
     name: "Mobile apps",
     short: "iOS and Android apps, and the services behind them.",
     title: "Mobile app development in Kerala",
-    description: "WUSLA builds iOS and Android apps in Kerala, India, from product design to store release. Our own Hams keyboard for Android is in testing on Google Play.",
+    description: "WUSLA builds iOS and Android apps in Kerala, India, from product design to store release. Our own Hams voice keyboard for Android is on Google Play from 16 December 2026.",
     h1: "Mobile apps that feel at home on the phone.",
-    intro: "WUSLA designs and builds mobile apps for iOS and Android, with the accounts, data and services behind them. We are building our own Android app now: the Hams voice keyboard, in testing on Google Play.",
+    intro: "WUSLA designs and builds mobile apps for iOS and Android, with the accounts, data and services behind them. We build our own Android app too: the Hams voice keyboard, on Google Play from 16 December 2026.",
     chapter: "c-ink",
     builds: [
       { title: "iOS and Android apps", copy: "One codebase where it makes sense, native where it matters: keyboards, audio, offline use." },
@@ -60,13 +60,13 @@ export const services: Service[] = [
       { title: "Store release", copy: "Listings, review, testing tracks and the updates after launch." },
     ],
     proof: [
-      { label: "Hams for Android", to: "/products/hams", note: "Our voice keyboard, in testing on Google Play" },
+      { label: "Hams for Android", to: "/products/hams", note: "Our voice keyboard, on Google Play from 16 December 2026" },
       { label: "WAFY Sports", to: "/work/wafy-sports", note: "A web app built for phones at the event" },
     ],
     faqs: [
       { question: "Do you build for both iOS and Android?", answer: "Yes. We decide with you whether one shared codebase or separate native apps fits best, and tell you up front why." },
       { question: "Can you publish the app to the stores for us?", answer: "Yes. We prepare the listings, handle review and testing tracks, and publish under your developer accounts so the app stays yours." },
-      { question: "Do you have a mobile app of your own?", answer: "Yes. Hams for Android is a voice keyboard we built, in testing on Google Play now. It recognises speech on the phone itself." },
+      { question: "Do you have a mobile app of your own?", answer: "Yes. Hams for Android is a voice keyboard we built, on Google Play from 16 December 2026. It recognises speech on the phone itself." },
       ownership,
     ],
   },
@@ -124,11 +124,11 @@ export const services: Service[] = [
   {
     slug: "product-design",
     name: "Product and UX design",
-    short: "Flows, interfaces and prototypes, tested before code.",
+    short: "Flows, interfaces and working prototypes.",
     title: "Product and UX design in Kerala",
-    description: "WUSLA does product and UX design in Kerala, India: research, flows, interfaces and working prototypes, tested before code is written.",
-    h1: "Product design, tested before it's built.",
-    intro: "WUSLA designs products: the flows, the interfaces and the working prototypes, tested with real people before code is written. The same team then builds what it designed.",
+    description: "WUSLA does product and UX design in Kerala, India: research, flows, interfaces and working prototypes, before code is written.",
+    h1: "Product design, settled before it's built.",
+    intro: "WUSLA designs products: the flows, the interfaces and the working prototypes you can click through before code is written. The same team then builds what it designed.",
     chapter: "c-paper",
     builds: [
       { title: "Product direction", copy: "What to build first, for whom, and what can wait. Written down, agreed, and small enough to ship." },
@@ -143,7 +143,7 @@ export const services: Service[] = [
     faqs: [
       { question: "Can you design without building?", answer: "Yes. You can stop after design and keep everything: the flows, the prototype and the design files. Most clients continue to the build with us." },
       { question: "What tools do you design in?", answer: "Whatever your team already uses for design files, plus working prototypes in code when realism matters. You get access to everything." },
-      { question: "Do you test designs with users?", answer: "Yes. We put the important decisions in front of the people who will use the product before building around them." },
+      { question: "Can we try the design before it's built?", answer: "Yes. The important flows become a working prototype you can click through and show to the people who will use it, before anything is built around them." },
       ownership,
     ],
   },

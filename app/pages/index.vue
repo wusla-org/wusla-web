@@ -7,11 +7,14 @@ import HomeStart from "~/components/home/HomeStart.vue";
 import { siteFaqs } from "~~/content/faq";
 import { DESCRIPTION } from "~~/content/site";
 
+const out = useLaunched();
+const faqs = computed(() => siteFaqs(out.value));
+
 
 usePageSeo({
   title: "WUSLA · Makers of Hams, free voice typing for Mac and Android",
   absoluteTitle: true,
-  description: "Hams, free voice typing for Mac and Android, launches on 16 December 2026. Made by WUSLA, an independent software studio in Kerala, India.",
+  description: `${out.value ? "Hams, free voice typing for Mac and Android, is out now." : "Hams, free voice typing for Mac and Android, launches on 16 December 2026."} Made by WUSLA, an independent software studio in Kerala, India.`,
   image: "/og/launch.png",
 });
 useSchema([{ "@type": "WebPage", "@id": "https://wusla.co/#home", url: "https://wusla.co/", name: "WUSLA", description: DESCRIPTION, isPartOf: { "@id": "https://wusla.co/#site" }, about: { "@id": "https://wusla.co/#org" }, mentions: { "@id": "https://hams.wusla.co/#app" } }]);
@@ -36,7 +39,7 @@ useSchema([{ "@type": "WebPage", "@id": "https://wusla.co/#home", url: "https://
     </section>
 
     <HomeStart />
-    <FaqSection :faqs="siteFaqs" chapter="c-paper2" />
+    <FaqSection :faqs="faqs" chapter="c-paper2" />
     <ContactBand />
   </div>
 </template>

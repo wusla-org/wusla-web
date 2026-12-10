@@ -24,6 +24,7 @@ const root = ref<HTMLElement | null>(null);
 let token = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let io: IntersectionObserver | undefined;
+let mq: MediaQueryList | undefined;
 const wait = (ms: number) => new Promise<void>(resolve => { timer = setTimeout(resolve, ms); });
 
 async function run(t: number) {
@@ -57,15 +58,28 @@ function setPlay(p: boolean) {
 
 function next() { i.value = (i.value + 1) % demos.length; finish(); }
 
-onMounted(() => {
-  reduce.value = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce.value || !root.value) return;
+function autoplay() {
+  if (!root.value) return;
+  io?.disconnect();
   io = new IntersectionObserver((entries) => {
     if (entries.some(e => e.isIntersecting)) { setPlay(true); io?.disconnect(); }
   }, { threshold: 0.35 });
   io.observe(root.value);
+}
+
+/* If the visitor turns reduced motion on mid-loop, stop typing and show the Next button. */
+function onMotionChange() {
+  reduce.value = !!mq?.matches;
+  if (reduce.value) { io?.disconnect(); setPlay(false); }
+}
+
+onMounted(() => {
+  mq = matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", onMotionChange);
+  reduce.value = mq.matches;
+  if (!reduce.value) autoplay();
 });
-onBeforeUnmount(() => { token++; clearTimeout(timer); io?.disconnect(); });
+onBeforeUnmount(() => { token++; clearTimeout(timer); io?.disconnect(); mq?.removeEventListener("change", onMotionChange); });
 </script>
 
 <template>

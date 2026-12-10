@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { hams } from "~~/content/products";
+import { hams, hamsPlatforms } from "~~/content/products";
 
 const { out, t, launch } = useLaunch();
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -9,7 +9,7 @@ const units = computed(() => [
   { n: t.minutes, label: "min" },
   { n: t.seconds, label: "sec" },
 ]);
-const platforms = computed(() => (out.value ? hams.platformsLaunched : hams.platforms));
+const platforms = computed(() => hamsPlatforms(out.value));
 </script>
 
 <template>
