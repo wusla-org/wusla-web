@@ -62,7 +62,8 @@ function autoplay() {
   if (!root.value) return;
   io?.disconnect();
   io = new IntersectionObserver((entries) => {
-    if (entries.some(e => e.isIntersecting)) { setPlay(true); io?.disconnect(); }
+    // A callback queued before reduced motion was switched on can still arrive after disconnect().
+    if (!reduce.value && entries.some(e => e.isIntersecting)) { setPlay(true); io?.disconnect(); }
   }, { threshold: 0.35 });
   io.observe(root.value);
 }

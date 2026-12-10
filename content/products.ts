@@ -24,7 +24,7 @@ export const hamsFaqs = (out: boolean): { question: string; answer: string }[] =
   out
     ? { question: "When did Hams launch?", answer: `${launchSentence(true)} The Mac app is free to download from hams.wusla.co, and the Android keyboard is on Google Play.` }
     : { question: "When does Hams launch?", answer: `${launchSentence(false)} The Mac app is already free to download from hams.wusla.co; the Android keyboard arrives on Google Play on launch day.` },
-  ...hams.faqs.slice(1, -2),
+  ...hams.faqs.slice(1, -1),
   out
     ? { question: "Is there an Android app?", answer: "Yes, as a keyboard. Hams for Android is free on Google Play, with the same account as the Mac, and is linked from hams.wusla.co." }
     : { question: "Is there an Android app?", answer: `Yes, as a keyboard. Hams for Android launches on Google Play on ${launch.date}, the same day as the Mac launch, and is linked from hams.wusla.co.` },

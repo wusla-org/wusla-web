@@ -139,6 +139,13 @@ test('from midnight on 16 December in Kerala the site says Hams is out', async (
   await expect(page.getByText('When does Hams launch?')).toHaveCount(0);
 });
 
+test('the Hams FAQ keeps every launch-independent question', async ({ page }) => {
+  await page.goto('/products/hams');
+  for (const q of ['What is Hams?', 'What does Hams cost?', 'Which Macs does Hams run on?', 'Does Hams work offline?', 'Is there an Android app?', 'Is Hams available for Windows?']) {
+    await expect(page.getByText(q, { exact: true }), q).toBeVisible();
+  }
+});
+
 test('the launch line leads every page except the two that already lead with Hams', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-14T12:00:00+05:30'));
   for (const path of ['/work', '/services', '/studio', '/start', services[0]!]) {
@@ -239,6 +246,7 @@ test('crawler files list the site and welcome AI crawlers', async ({ request }) 
 
   const full = await (await request.get('/llms-full.txt')).text();
   expect(full.length).toBeGreaterThan(summary.length);
+  expect(full).toContain('### Does Hams work offline?');
 });
 
 test('the home contact band carries the email into the brief', async ({ page }) => {
