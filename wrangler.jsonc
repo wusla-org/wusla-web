@@ -6,7 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./.output/public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Serve /work/index.html at /work, matching the canonical URLs and the
+    // sitemap; the default ("auto-trailing-slash") 307s /work to /work/.
+    "html_handling": "drop-trailing-slash"
   },
   "observability": {
     "enabled": true

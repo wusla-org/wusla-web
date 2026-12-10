@@ -5,107 +5,187 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev       # Start development server (http://localhost:3000)
-npm run build     # Production build
-npm run generate  # Static generation
-npm run preview   # Preview the production build locally
-npm run deploy    # Build and deploy to Cloudflare Workers (wrangler deploy)
-npm run lint      # ESLint check
+npm run dev         # Development server (http://localhost:3000)
+npm run build       # Production build (prerenders every page, llms.txt, sitemap, robots)
+npm run preview     # Preview the production build locally
+npm run deploy      # Build and deploy to Cloudflare Workers (wrangler deploy)
+npm run lint        # ESLint
+npm run test:serve  # Serve the built site on http://127.0.0.1:3100 (run after build)
+npm run test:e2e    # Playwright suite in tests/site.spec.ts, against port 3100
+node scripts/og-images.mjs   # Regenerate the share images in public/og
 ```
 
-No test suite is configured.
+The end-to-end tests run against the **built** site, not the dev server:
+`npm run build`, then `npm run test:serve` in one terminal and
+`npm run test:e2e` in another. Several bugs only show up there
+(prerendered pages, Cloudflare's asset handling). If Playwright's own browser
+build is missing, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` at any Chromium.
 
 ## Architecture
 
-**Stack**: Nuxt 4 (Vue 3), TypeScript, Tailwind CSS 4, GSAP, lucide-vue-next.
-Deployed to Cloudflare Workers (`nitro: { preset: "cloudflare_module" }`).
+**Stack**: Nuxt 4 (Vue 3, `<script setup>`), TypeScript, plain CSS. No
+Tailwind, GSAP or icon library. Deployed to Cloudflare Workers
+(`nitro: { preset: "cloudflare_module" }`); `wrangler.jsonc` sets
+`assets.html_handling: "drop-trailing-slash"` so `/work` is served at the
+same URL as its canonical and sitemap entry (the default 307s to `/work/`).
 
-**Positioning**: WUSLA is a product studio — it builds its own software
-products first, and takes on select client work (mobile, web, desktop,
-UI/UX) as a secondary offering. Copy across the site should reflect that:
-avoid "dedicated team / monthly contract / freelance agency" framing.
+**Positioning**: WUSLA is a software studio in Kerala that builds its own
+products (Hams is the first) and takes on select client work: web
+applications, mobile apps, business websites, desktop software and product
+design. Avoid "dedicated team / monthly contract / freelance agency" framing.
 
-### Pages & Routes
+### Pages & routes
 
-- `/` — homepage (`app/pages/index.vue`), assembles: `HeroBuild` → `Products`
-  → `Services` → `WhyUs` → `Work` → `Contact`. `Navbar` and `Footer` come
-  from `app/layouts/default.vue`.
-- `/portfolio` — `app/pages/portfolio.vue`, fetches from `content/projects.ts`.
-- `/projects` — `app/pages/projects.vue`, fetches live GitHub repos for the
-  `wusla-org` org via `app/utils/github.ts`.
+| Route | File | Notes |
+|---|---|---|
+| `/` | `app/pages/index.vue` | Hams first: `home/HomeLaunch` (hero, demo, countdown) → `HomeHams` (how it works, Android, privacy) → `HomeStudio` ("Made to be used.") → `HomeWork` → `ServiceTiles` → `HomeStart` → `FaqSection` → `ContactBand` |
+| `/products/hams` | `app/pages/products/hams.vue` | Hams, the studio's voice-typing app (coming soon) |
+| `/work`, `/work/[slug]` | `app/pages/work/` | Client case studies from `content/work.ts` |
+| `/services`, `/services/[slug]` | `app/pages/services/` | One page per service from `content/services.ts` |
+| `/studio` | `app/pages/studio.vue` | About, principles, Kerala clock |
+| `/open-source` | `app/pages/open-source.vue` | Live repos for the `wusla-org` GitHub org (`app/utils/github.ts`) |
+| `/start` | `app/pages/start.vue` | Multi-step project brief; posts to `/api/contact` |
 
-All homepage section components live in `app/components/`; the hero's
-scroll-driven sub-components live in `app/components/hero/`.
+Unknown `[slug]`s throw a real 404. Old URLs (`/portfolio/**`,
+`/capabilities`, `/company`, `/applications`, `/projects`) 301 to their new
+homes via `routeRules` in `nuxt.config.ts`. The list of prerendered pages is
+the `pages` array at the top of that file. Add new routes there and to the
+sitemap `urls`.
 
-### Styling System
+`/start` is prerendered **without** a query string, so anything read from
+`?email`, `?stage` or `?service` must be applied in `onMounted`, not in setup.
 
-Tailwind CSS 4 with all custom design tokens defined in
-`app/assets/css/main.css` via `@theme inline` — there is no
-`tailwind.config.ts` or `app.config.ts`, this file is the single source of
-truth for colors, fonts, radii, shadows, and easing curves.
+`app/layouts/default.vue` wraps every page in `#top` with the skip link,
+`LaunchBar`, `SiteHeader` and `SiteFooter`. The header's button is "Get
+Hams" (→ `/products/hams#get`); "Start a project" is a nav link.
 
-**Palette** — warm, editorial paper theme (light):
-- `--color-bg: #FAFAF9` / `--color-bg-elevated: #F3F0EA` / `--color-bg-card: #FFFFFF`
-- `--color-border: #E3DED5` / `--color-border-bright: #D6D3D1`
-- `--color-ink: #1C1917` — structural dark (hero editor panel, primary buttons)
-- `--color-accent: #1A4D3C` — deep evergreen, sampled from the logo
-  (`public/assets/wusla_square.png`); `--color-accent-dark: #123B2D` for
-  hover/pressed states; `--color-accent-dim: rgba(26, 77, 60, 0.08)` for tints
-- `--color-text: #0C0A09` / `--color-text-muted: #6B6560` / `--color-text-faint: #A39C92`
+### The Hams launch
 
-Use `var(--color-*)` in inline `style` attributes, not as Tailwind color
-classes — Tailwind 4 can't resolve these CSS variables at compile time.
-Hardcoded `rgba(26, 77, 60, ...)` literals appear in a handful of places
-(glow shadows, gradients, the hero code-panel syntax highlighter) where a
-CSS variable can't be used directly inside a shadow/gradient value — if the
-accent color ever changes again, grep for `rgba(26, 77, 60` in `app/` in
-addition to updating the tokens in `main.css`.
+Hams launches on Mac and Android on **16 December 2026**. The single
+source is `launch` in `content/products.ts` (`at` is midnight in Kerala,
+`+05:30`). Every piece of copy that mentions the launch takes a launched
+flag instead of hard-coding a tense: `launchSentence(out)`,
+`hamsPlatforms(out)`, `hamsFaqs(out)` and `siteFaqs(out)`.
 
-**Layout utilities**: `.container-custom` (max-width 1240px, responsive
-padding), `.section-label` / `.mono-label` (small uppercase muted label,
-mono font), `.surface` (the one card primitive — bg + border + radius +
-shadow), `.glow-accent` / `.glow-accent-sm`, `.lift` (hover translateY +
-shadow), `.field` (form input styling).
+- Pages get the flag from `useLaunched()` (or `useLaunch()`, which adds the
+  countdown). It starts from the server render, so hydration matches, and
+  flips in the browser at `launch.at`. The home countdown, the Hams page,
+  the FAQs and `LaunchBar` (the mint line above the header on every page
+  except `/` and `/products/hams`) all switch to "Out now" by themselves.
+- Build-time outputs (prerendered HTML, page descriptions, FAQ JSON-LD,
+  `llms.txt`) call `isLaunched()` when they're generated.
 
-### Interaction Pattern
+**Launch-day procedure (on or after 16 December):**
 
-Hover states are applied via inline `style` + `:style` bindings reacting to
-Vue refs (or plain CSS `:hover` in `<style scoped>` blocks referencing
-`var(--color-*)`) — not Tailwind `hover:` classes, for the same
-compile-time-resolution reason as above.
+```bash
+node scripts/og-images.mjs   # the home share image's chip becomes "Out now"
+npm run deploy
+```
 
-### Animation
+`LaunchTimeline.vue` (home, under the hero, and the Hams page) renders
+`hamsTimeline(out)`: dated rows come from the GitHub releases of Hams, the
+"Today" row disappears at launch and 16 Dec becomes "Out now". Add a row
+only for a release or date that can be checked.
 
-`app/composables/useScrollTimeline.ts` wraps GSAP + ScrollTrigger for
-scroll-driven reveals; `Reveal.vue` is the general-purpose wrapper component
-used by most sections (`fromTo(opacity/y)` on enter, `toggleActions: "play
-none none reverse"`). The homepage hero (`HeroBuild.vue` +
-`hero/heroSource.ts` + `CodePanel.vue` + `PreviewPanel.vue` +
-`HeroVisual.vue`) is a bespoke scroll-scrubbed sequence driven by a single
-`--p` (progress, 0→1) CSS custom property — see the doc comment at the top
-of `heroSource.ts` for how the typing/reveal/dock stages are defined.
+Commit the regenerated `public/og/launch.png`. When the Google Play URL is
+known, set `hams.androidUrl` (it points at `hams.wusla.co/#android` until
+then). The `/services/mobile-apps` copy says "on Google Play from 16
+December 2026", which stays true after launch.
 
-### Data
+### Content
 
-- **Client project data**: `content/projects.ts` — real shipped work,
-  consumed by both `Work.vue` (homepage) and `app/pages/portfolio.vue`. No
-  placeholder/fake entries — keep it that way.
-- **Products section**: `app/components/Products.vue` is intentionally a
-  single honest "in development" panel, not fake product cards — there are
-  no shipped owned-products yet. Replace it with real product data once
-  something is ready to show; don't add placeholder product names/links.
-- **GitHub repos**: `app/utils/github.ts` → `fetchRepositories()` hits the
-  GitHub API for the `wusla-org` org.
-- **Contact form**: `app/components/Contact.vue` posts to
-  `server/api/contact.post.ts`, which sends via the Resend REST API
-  (`RESEND_API_KEY` from `event.context.cloudflare.env`) to
-  `hello@wusla.co`.
+All copy and facts live in `content/`. Pages and components render from it,
+and so do the schema, `llms.txt` and the share images:
 
-### Key Conventions
+- `site.ts`: URL, `@id`s, email, nav, address, `CHECKED` (the date facts
+  were last verified, used as sitemap `lastmod`).
+- `products.ts`: Hams and its launch. Facts come from https://hams.wusla.co
+  (free with email sign-in; macOS 12+ on Apple Silicon and Intel; Android
+  keyboard on Google Play from launch day; Windows in progress) and the
+  launch date from the WUSLA team. Re-check before changing anything.
+- `work.ts`: four real client projects. PG Campus is archived (its demo was
+  offline when checked).
+- `services.ts`, `studio.ts`, `faq.ts`.
 
-- All interactive components are Vue SFCs with `<script setup>`; no
-  server/client split like Next.js — Nuxt handles SSR automatically.
-- Typography sizing uses `clamp()` for fluid responsive text.
-- Canonical domain is `https://wusla.co` (`nuxt.config.ts` `site.url`,
-  `app/app.vue` `BASE_URL`, `package.json` `homepage`) — keep these in sync
-  if the domain ever changes again.
+**Honesty rule**: real work and facts only. No invented clients, metrics,
+testimonials, logos or placeholder products. Don't claim things that can't
+be checked (e.g. signed/notarised builds, user testing).
+
+### Styling system
+
+One global stylesheet, `app/assets/css/main.css`, is the source of truth
+(components add small `<style scoped>` blocks). Tokens are in `:root`:
+
+- Emerald: `--deep #0A3B2A`, `--em #0E5138`, `--em-lit #146848`. Used for
+  the moments that matter (hero, the product, studio, the close), not
+  everywhere.
+- `--mint #8EE3B1`: the bright action colour on dark ground. `--mint-p` is
+  its pale tint.
+- `--gold #D4B062` (kasavu gold): only for things that are live (`.dot`).
+- Neutrals: `--ink #0C110E`, `--paper #F6F5F0`, `--paper-2 #ECEAE2`,
+  `--bone #F4F3EC`. Hams' own dark is `--hams` / `--hams-2`.
+- Type: Cabinet Grotesk only (400/500/800), self-hosted from
+  `public/fonts/` and preloaded in `app.vue`. Fluid sizes `--s-small`,
+  `--s-body`, `--s-lead`, `--s-head`, `--s-head-2` and `--s-hero`.
+
+**Chapters**: every full-width section is `.ch` plus one chapter class:
+`c-deep`, `c-em`, `c-hams`, `c-ink`, `c-paper` or `c-paper2`. The chapter
+sets the ground and text plus the local variables `--btn`, `--btn-ink`,
+`--soft`, `--hair`, `--tile` and `--accent`, so primitives (`.btn`, `.tl`,
+`.card`) adapt to whatever they sit on. Use those variables rather than
+hard-coding colours inside a section.
+
+**Header colour** follows the chapter under it. Before script runs, CSS
+`:has()` rules in `main.css` ("header") pick it from the page's first
+chapter. After mount, `SiteHeader.vue` repaints on scroll from its
+`palette` map. A new chapter class needs an entry in both places.
+
+Layout: `.g` is the 12-column grid (max 1440px), `.full` spans it, and the
+outer margin is `--m`. Inner pages open with `PageHead.vue` (`.ph`), which
+also emits the BreadcrumbList.
+
+### Motion
+
+CSS only. Scroll reveals use scroll-driven animations on a `view()`
+timeline: `.rv` lifts in and `.zm` scales in. The home launch hero and inner
+page heads animate as whole blocks with `rise-px` (never per line, so a
+heading can't overlap the text under it mid-animation). Everything has a `prefers-reduced-motion` fallback
+that leaves content fully visible (the tests check this). `HamsDemo.vue`
+loops a typing demo, server-renders its finished state, and swaps Play/Pause
+for a "Next example" button under reduced motion.
+
+### SEO / AEO / GEO
+
+- `usePageSeo({ title, description, image?, absoluteTitle? })` in
+  `app/composables/useSchema.ts` sets the title, description, Open Graph and
+  Twitter tags. The title template is `%s · WUSLA`.
+- `useSchema(nodes)` adds a JSON-LD `@graph`. `app.vue` declares
+  `Organization` (`https://wusla.co/#org`) and `WebSite`. Pages add
+  `SoftwareApplication` (Hams), `Service`, `CreativeWork`, `FAQPage`,
+  `BreadcrumbList`, `CollectionPage`, `AboutPage` and `ItemList`.
+  `FaqSection.vue` emits its own `FAQPage`.
+- Canonical URLs come from `app.vue`. Pages have no trailing slash, except
+  the home page (`https://wusla.co/`).
+- `/llms.txt` and `/llms-full.txt` are generated from `content/` by
+  `server/utils/llms.ts` and prerendered.
+- Robots (in `nuxt.config.ts`) explicitly allow the AI crawlers. Sitemap
+  entries carry `lastmod` from `CHECKED`, and `/start` is excluded.
+- Share images are 1200×630 PNGs in `public/og/`, one per page type.
+  Regenerate them after changing a title in `content/`. They use Helvetica,
+  because sharp/librsvg can't load woff2.
+
+### Contact form
+
+`/start` and the home `ContactBand` (a GET form that carries `email` into
+`/start`) both lead to `server/api/contact.post.ts`. It validates the
+input and sends through the Resend REST API (`RESEND_API_KEY` from
+`event.context.cloudflare.env`) to `hello@wusla.co`. Responses are
+`Cache-Control: no-store`.
+
+### Key conventions
+
+- Canonical domain is `https://wusla.co` (`content/site.ts` `SITE_URL`,
+  `nuxt.config.ts` `site.url`, `package.json` `homepage`). Keep these in
+  sync.
+- `docs/redesign-concept/` is the static prototype the current design was
+  built from. It is reference only and is not deployed.

@@ -1,9 +1,9 @@
 <template>
-  <div>
-    <a href="#main-content" class="skip-link">Skip to content</a>
-    <Navbar />
-    <main id="main-content" tabindex="-1"><slot /></main>
-    <Footer />
-    <MobileCta />
+  <div id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <LaunchBar />
+    <SiteHeader />
+    <main id="main" tabindex="-1"><slot /></main>
+    <SiteFooter />
   </div>
 </template>

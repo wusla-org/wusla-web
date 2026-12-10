@@ -1,86 +1,63 @@
 <script setup lang="ts">
-const BASE_URL = "https://wusla.co";
-const OG_IMAGE = `${BASE_URL}/assets/wusla_square.png`;
+import { SITE_URL, ORG_ID, SITE_ID, EMAIL, GITHUB, DESCRIPTION } from "~~/content/site";
+import { hams } from "~~/content/products";
+
 const route = useRoute();
-const canonicalUrl = computed(() => new URL(route.path, BASE_URL).toString());
+const canonicalUrl = computed(() => new URL(route.path, SITE_URL).toString());
 
 useHead(() => ({
-  htmlAttrs: { lang: "en" },
-  titleTemplate: (title) => (title ? `${title} | WUSLA` : "WUSLA | Independent Software Company"),
-  link: [{ rel: "canonical", href: canonicalUrl.value }],
-  meta: [{ name: "google-site-verification", content: "google2a791643ace2a52e" }],
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "WUSLA",
-        alternateName: "WUSLA Software",
-        url: BASE_URL,
-        logo: OG_IMAGE,
-        description: "WUSLA is an independent software company in Kerala, India. It builds original software applications and partners with companies on product design and engineering.",
-        email: "hello@wusla.co",
-        areaServed: [
-          { "@type": "AdministrativeArea", name: "Kerala" },
-          { "@type": "Country", name: "India" },
-        ],
-        knowsAbout: ["Software product development", "Product design", "Web platforms", "Mobile applications", "Technical strategy"],
-        contactPoint: {
-          "@type": "ContactPoint",
-          email: "hello@wusla.co",
-          contactType: "customer support",
-          availableLanguage: ["English", "Malayalam"],
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressRegion: "Kerala",
-          addressCountry: "IN",
-        },
-        sameAs: [
-          "https://github.com/wusla-org",
-          "https://twitter.com/wusla",
-          "https://linkedin.com/company/wusla",
-        ],
-      }),
-    },
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "WUSLA",
-        url: BASE_URL,
-        inLanguage: "en-IN",
-        publisher: { "@type": "Organization", name: "WUSLA", url: BASE_URL },
-      }),
-    },
+  htmlAttrs: { lang: "en-IN" },
+  titleTemplate: (title?: string) => (title ? `${title} · WUSLA` : "WUSLA · Software studio in Kerala, India"),
+  link: [
+    { rel: "canonical", href: canonicalUrl.value },
+    { rel: "preload", href: "/fonts/cabinet-800.woff2", as: "font", type: "font/woff2", crossorigin: "" },
+    { rel: "preload", href: "/fonts/cabinet-400.woff2", as: "font", type: "font/woff2", crossorigin: "" },
   ],
+  meta: [{ name: "google-site-verification", content: "google2a791643ace2a52e" }],
 }));
 
-/* No ogTitle/ogDescription/twitterTitle/twitterDescription here on purpose:
-   unhead infers them from each page's own title/description, so a link to
-   /portfolio/bewingo-india shows that project's title when shared, not a
-   generic site-wide one. A page can still set ogImage explicitly (the
-   portfolio detail pages do, using the real project screenshot) to beat
-   this fallback. */
+/* The organisation and website, once, with stable @ids. Every page's own
+   schema (services, case studies, Hams, FAQs) points back at these. */
+useSchema([
+  {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: "WUSLA",
+    alternateName: "WUSLA Software",
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/assets/wusla_square.png`,
+    image: `${SITE_URL}/og/default.png`,
+    description: DESCRIPTION,
+    email: EMAIL,
+    address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+    areaServed: "Worldwide",
+    knowsLanguage: ["en", "ml"],
+    knowsAbout: ["Web application development", "Mobile app development", "Desktop software", "Business websites", "Product design", "Voice typing"],
+    owns: { "@id": hams.id },
+    contactPoint: { "@type": "ContactPoint", email: EMAIL, contactType: "sales", availableLanguage: ["English", "Malayalam"] },
+    sameAs: [GITHUB],
+  },
+  {
+    "@type": "WebSite",
+    "@id": SITE_ID,
+    url: `${SITE_URL}/`,
+    name: "WUSLA",
+    inLanguage: "en-IN",
+    publisher: { "@id": ORG_ID },
+  },
+]);
+
 useSeoMeta({
-  description:
-    "WUSLA is an independent software company building original applications and partnering with ambitious companies on important product work.",
   ogUrl: () => canonicalUrl.value,
   ogSiteName: "WUSLA",
   ogType: "website",
-  ogImage: OG_IMAGE,
-  ogImageWidth: 512,
-  ogImageHeight: 512,
-  twitterCard: "summary",
-  twitterImage: OG_IMAGE,
-  robots: "index, follow",
+  ogLocale: "en_IN",
+  robots: "index, follow, max-image-preview:large",
 });
 </script>
 
 <template>
-  <NuxtLoadingIndicator color="var(--color-accent)" />
+  <NuxtLoadingIndicator color="#8EE3B1" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

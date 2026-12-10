@@ -1,25 +1,25 @@
 export interface Repository {
   id: number;
   name: string;
-  description: string;
+  description: string | null;
   html_url: string;
   stargazers_count: number;
-  language: string;
+  language: string | null;
   updated_at: string;
+  fork: boolean;
 }
 
-const GITHUB_USERNAME = "wusla-org";
-
+/** Public repositories of the wusla-org account. Called at build time, so
+ *  the prerendered page carries the list; returns [] if GitHub can't be reached. */
 export async function fetchRepositories(): Promise<Repository[]> {
   try {
-    const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&direction=desc&per_page=6`);
-    if (!response.ok) {
-      throw new Error("Failed to fetch repositories");
-    }
-    const data = await response.json();
-    return data.filter((repo: Repository) => repo.name !== ".github");
-  } catch (error) {
-    console.error("Error fetching GitHub repos:", error);
+    const data = await $fetch<Repository[]>("https://api.github.com/users/wusla-org/repos", {
+      query: { sort: "updated", direction: "desc", per_page: 30 },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "wusla-site-build" },
+      timeout: 10000,
+    });
+    return data.filter(repo => repo.name !== ".github" && !repo.fork);
+  } catch {
     return [];
   }
 }
