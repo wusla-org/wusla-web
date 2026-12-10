@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WUSLA redesign concept</title>
+<meta name="claude:search" content="A redesign concept for a software studio website: a working homepage prototype in deep emerald, warm paper and ink, with a heavy grotesk typeface, a live demo of the studio's voice-typing app Hams, a live Kerala clock and scroll animations. Two more views hold the design system and an SEO, AEO and GEO audit with a rollout plan. Like an agency pitch and style guide in one page.">
+<style>
+/* VOICE  occasion: a premium studio front door, calm and confident, every claim one click from proof
+   IDEA   emerald is kept for the moments that matter (arrival, the studio, the close); paper and ink carry the rest
+   PICTURE Hams typing live in its own window, the clients' sites in browser frames, a giant live Kerala clock
+   COLOUR deep emerald #0A3B2A, emerald #0E5138, mint #8EE3B1, ink #0C110E, paper #F6F5F0, one kasavu gold #D4B062 for live dots
+   TYPE   Cabinet Grotesk 800 display, 400/500 text, one family
+   LAYOUT 12-column grid, equal margins; chapters butt edge to edge; phone stacks title, picture, controls */
+@font-face{font-family:"Cabinet Grotesk";src:url(fonts/cabinet-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cabinet Grotesk";src:url(fonts/cabinet-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cabinet Grotesk";src:url(fonts/cabinet-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light dark;--deep:#0A3B2A;--em:#0E5138;--em-lit:#146848;--mint:#8EE3B1;--mint-p:#E4F2E8;--hams:#0F1311;--hams-2:#1A201D;--ink:#0C110E;--paper:#F6F5F0;--paper-2:#ECEAE2;--gold:#D4B062;--bone:#F4F3EC;--doc-bg:light-dark(#F6F5F0,#0E1210);--doc-ink:light-dark(#0C110E,#E9E8E1);--doc-soft:light-dark(#545A55,#A3A9A4);--doc-tile:light-dark(#ECEAE2,#1A201D);--doc-line:light-dark(#D6D4CB,#2B322E);--m:max(5vw,16px);--f:"Cabinet Grotesk","Helvetica Neue",Arial,sans-serif;--s-small:clamp(.8125rem,.79rem + .1vw,.875rem);--s-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);--s-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);--s-head:clamp(2.5rem,1.2rem + 5vw,5.5rem);--s-hero:clamp(5rem,20vw,13.5rem);--ease:cubic-bezier(.22,1,.36,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--doc-bg);color:var(--doc-ink);font:400 var(--s-body)/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
+h3{font-weight:500;letter-spacing:-.01em;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 24px;background:var(--btn);color:var(--btn-ink);font-weight:500;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.btn .ar{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.tl{font-weight:500;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px;transition:text-decoration-thickness .2s}
+.tl:hover{text-decoration-thickness:4px}
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);margin-right:.45em;vertical-align:.05em}
+
+/* concept chrome */
+.cbar{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px var(--m);background:#050806;color:var(--bone);font-size:var(--s-small)}
+.cbar b{font-weight:800;margin-right:auto}
+.cbar nav{display:flex;flex-wrap:wrap;gap:2px}
+.cbar a{padding:8px 12px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.cbar a[aria-current=page]{background:var(--mint);color:var(--ink)}
+.view{display:none}
+.view.on{display:block}
+
+/* chapters */
+.ch{position:relative;padding:clamp(80px,10vw,160px) var(--m);overflow:hidden}
+.c-deep{background:var(--deep);color:var(--bone);--btn:var(--mint);--btn-ink:var(--ink);--soft:rgba(244,243,236,.72);--hair:rgba(244,243,236,.14)}
+.c-em{background:var(--em);color:var(--bone);--btn:var(--mint);--btn-ink:var(--ink);--soft:rgba(244,243,236,.78);--hair:rgba(244,243,236,.16)}
+.c-hams{background:var(--hams);color:var(--bone);--btn:var(--mint);--btn-ink:#08261A;--soft:rgba(244,243,236,.68);--hair:rgba(244,243,236,.1)}
+.c-ink{background:var(--ink);color:var(--bone);--btn:var(--mint);--btn-ink:var(--ink);--soft:rgba(244,243,236,.68);--hair:rgba(244,243,236,.1)}
+.c-paper{background:var(--paper);color:var(--ink);--btn:var(--em);--btn-ink:var(--bone);--soft:#545A55;--hair:rgba(12,17,14,.12)}
+.c-paper2{background:var(--paper-2);color:var(--ink);--btn:var(--em);--btn-ink:var(--bone);--soft:#545A55;--hair:rgba(12,17,14,.12)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;max-width:1440px;margin:0 auto}
+.h2{font-size:var(--s-head)}
+.lead{font-size:var(--s-lead);line-height:1.35;max-width:34ch}
+.small{font-size:var(--s-small)}
+.soft{color:var(--soft)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:12px var(--m);background:var(--hb,var(--deep));color:var(--hi,var(--bone));transition:background .35s,color .35s}
+.wm{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;text-decoration:none}
+.hd nav{display:flex;gap:24px;margin-left:auto}
+.hd nav a{text-decoration:none;font-weight:500;position:relative}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.hd nav a:hover::after{transform:scaleX(1)}
+.hd .btn{--btn:var(--ha,var(--mint));--btn-ink:var(--hai,var(--ink));min-height:44px}
+.mb{display:none;min-height:44px;padding:0 14px;background:none;border:2px solid currentColor;cursor:pointer}
+.mpanel{display:none}
+@media(max-width:860px){.hd{gap:10px}.hd nav{display:none}.hd .btn{margin-left:auto;padding:0 14px;white-space:nowrap}.mb{display:inline-flex;align-items:center}.mpanel.open{display:grid;position:absolute;top:100%;left:0;right:0;background:inherit;padding:8px var(--m) 20px;gap:4px}.mpanel a{padding:12px 0;font-size:1.5rem;font-weight:800;text-decoration:none}}
+
+/* hero */
+.hero{min-height:calc(100svh - 120px);display:grid;grid-template-rows:1fr auto auto;padding-top:clamp(48px,8vh,110px);padding-bottom:0}
+.hero h1{font-size:var(--s-hero);line-height:.84;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.hero h1 .l1{color:var(--mint)}
+.hero .foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-top:40px}
+.clock{grid-column:1/6;font-weight:500;color:var(--soft)}
+.clock b{font-weight:800;color:var(--bone)}
+.hero .say{grid-column:8/13}
+.hero .say p{font-size:var(--s-lead);line-height:1.35;margin-bottom:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.mq{display:flex;margin:56px calc(var(--m) * -1) 0;padding:18px 0;background:rgba(0,0,0,.22);overflow:hidden;white-space:nowrap;font-weight:800;font-size:clamp(1.1rem,1.8vw,1.5rem);letter-spacing:-.02em}
+.mq-t{display:flex;flex:none;gap:48px;padding-right:48px}
+.mq span{color:var(--soft)}
+.mq b{color:var(--mint);font-weight:800}
+@media(max-width:760px){.hero .foot{grid-template-columns:1fr}.clock,.hero .say{grid-column:auto}.clock{order:2}}
+
+/* start control */
+.ctl-h{grid-column:1/8}
+.ctl-h p{margin-top:20px;color:var(--soft)}
+.ctl-h .word{color:var(--em-lit)}
+.seg{grid-column:1/13;margin-top:48px;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper-2);padding:.18em;font-size:clamp(1.25rem,3.4vw,3.25rem);font-weight:800;letter-spacing:-.03em}
+.seg .ind{position:absolute;left:0;top:0;background:var(--em);transition:transform .5s var(--ease),width .5s var(--ease),height .5s var(--ease);z-index:0}
+.seg button{position:relative;z-index:1;min-height:2.4em;border:0;background:none;cursor:pointer;padding:0 .4em;line-height:1;transition:color .35s;text-align:center}
+.seg button[aria-pressed=true]{color:var(--bone)}
+.seg button:hover:not([aria-pressed=true]){color:var(--em-lit)}
+.plan{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:40px}
+.plan>div:first-child{grid-column:1/6}
+.plan>div:nth-child(2){grid-column:6/10}
+.plan>div:last-child{grid-column:10/13}
+.plan h3{font-size:var(--s-lead);margin-bottom:10px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.plan li::before{content:"→ ";color:var(--em-lit)}
+.plan.swap>div{animation:swap .5s var(--ease) both}
+.plan.swap>div:nth-child(2){animation-delay:.06s}
+.plan.swap>div:nth-child(3){animation-delay:.12s}
+@keyframes swap{from{opacity:.2;transform:translateY(14px)}}
+@media(max-width:760px){.ctl-h{grid-column:1/13}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.plan>div{grid-column:1/13!important}}
+
+/* hams */
+.hm-t{grid-column:1/6;align-self:center}
+.hm-id{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hm-id img{width:64px;height:64px}
+.hm-id span{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.hm-t .lead{margin-top:20px;color:var(--soft)}
+.status{list-style:none;padding:0;margin:28px 0;display:grid;gap:2px}
+.status li{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;background:var(--hams-2)}
+.status b{font-weight:500}
+.status span{color:var(--soft);text-align:right}
+.status .live{color:var(--mint)}
+.hm-demo{grid-column:7/13;align-self:center}
+.app{background:var(--hams-2);color:var(--bone);font-size:1rem}
+.app .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#232A26;font-size:var(--s-small);font-weight:500}
+.app .bar i{width:11px;height:11px;border-radius:50%;flex:none}
+.app .bar i:nth-child(1){background:#ff5f57}.app .bar i:nth-child(2){background:#febc2e}.app .bar i:nth-child(3){background:#28c840}
+.app .bar span{margin-left:8px}
+.pane{padding:22px 22px 26px;display:grid;gap:18px;min-height:360px;align-content:start}
+.lbl{font-size:var(--s-small);font-weight:500;color:var(--soft);margin-bottom:6px}
+.heard{min-height:3.2em;line-height:1.5;color:rgba(244,243,236,.82)}
+.heard s{text-decoration-color:#E8836F;text-decoration-thickness:2px;color:rgba(244,243,236,.45)}
+.written{min-height:4.6em;padding:16px;background:#0B0F0D;font-size:1.125rem;line-height:1.5;white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--mint);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.foot2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:#0B0F0D;border-radius:999px;font-size:var(--s-small);font-weight:500}
+.wave{display:inline-flex;gap:3px;align-items:center;height:16px}
+.wave i{width:3px;height:6px;background:var(--mint);border-radius:2px}
+.pill.on .wave i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+@keyframes wv{50%{height:16px}}
+.toast{font-size:var(--s-small);font-weight:500;color:var(--mint);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease)}
+.toast.on{opacity:1;transform:none}
+.demo-ctl{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:var(--s-small);color:var(--soft);flex-wrap:wrap;align-items:center}
+.demo-ctl button{min-height:40px;padding:0 14px;background:var(--hams-2);border:0;cursor:pointer;font-weight:500}
+.more{grid-column:1/13;margin-top:64px;padding-top:28px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline;box-shadow:inset 0 2px 0 var(--hair)}
+.more p{font-size:var(--s-lead);max-width:40ch}
+@media(max-width:860px){.hm-t,.hm-demo{grid-column:1/13}.hm-demo{margin-top:24px}}
+
+/* work */
+.wk-h{grid-column:1/13;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end;margin-bottom:48px}
+.wk-h p{max-width:36ch;color:var(--soft)}
+.wk-list{grid-column:1/7;list-style:none;margin:0;padding:0}
+.wk-list li{padding:22px 0;box-shadow:inset 0 2px 0 var(--hair)}
+.wk-list li:last-child{box-shadow:inset 0 2px 0 var(--hair),inset 0 -2px 0 var(--hair)}
+.wk-name{display:block;font-size:clamp(2rem,4.2vw,3.75rem);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration:none;opacity:.42;transition:opacity .3s,transform .45s var(--ease)}
+.wk-list li.on .wk-name,.wk-name:hover,.wk-name:focus-visible{opacity:1;transform:translateX(12px)}
+.wk-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:var(--s-small);color:var(--soft)}
+.tag{display:inline-block;padding:2px 8px;background:var(--em);color:var(--bone);font-weight:500}
+.tag.off{background:var(--paper-2);color:var(--ink)}
+.wk-list p{margin-top:10px;max-width:44ch}
+.wk-shot{display:none;margin-top:16px}
+.wk-stage{grid-column:7/13;position:sticky;top:96px;align-self:start}
+.frame{background:#fff;color:var(--ink)}
+.frame .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:var(--s-small);font-weight:500;background:var(--paper-2)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#c9c6bb;flex:none}
+.frame .bar span{margin-left:8px;background:#fff;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame img{width:100%;aspect-ratio:1200/833;object-fit:cover;object-position:top}
+.arch{aspect-ratio:1200/833;display:grid;place-content:center;gap:8px;padding:32px;background:var(--paper-2);color:var(--ink)}
+.arch b{font-size:var(--s-lead);font-weight:800}
+.wk-cap{margin-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--soft)}
+.wk-cap a{color:var(--ink)}
+#wkframe.in{animation:fin .5s var(--ease) both}
+@keyframes fin{from{opacity:.3;transform:translateY(10px) scale(.985)}}
+@media(max-width:860px){.wk-list{grid-column:1/13}.wk-stage{display:none}.wk-shot{display:block}.wk-name{opacity:1;transform:none!important}}
+
+/* services */
+.sv-h{grid-column:1/4}
+.sv-h p{margin-top:20px;max-width:30ch;color:var(--soft)}
+.tiles{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{text-decoration:none;display:block}
+.tile .art{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;position:relative}
+.tile .art>*{transition:transform .6s var(--ease)}
+.tile:hover .art>*{transform:scale(1.04) translateY(-4px)}
+.tile.wide{grid-column:span 2}
+.tile.wide .art{aspect-ratio:8/5}
+.tile h3{font-size:1.25rem;margin-top:12px}
+.tile p{font-size:1rem;color:var(--soft);margin-top:2px;padding-bottom:18px}
+.t-deep{background:var(--deep)}.t-mint{background:var(--mint-p)}.t-paper{background:var(--paper)}.t-em{background:var(--em)}.t-hams{background:#1E2622}
+.art .shot{width:84%}
+.art .shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phone{width:46%;aspect-ratio:9/19;background:#0B0F0D;padding:6px;border-radius:22px}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:42% 0;border-radius:17px}
+.mac{width:78%;background:var(--hams);color:var(--bone)}
+.mac .bar{display:flex;gap:6px;padding:8px;background:#232A26}
+.mac .bar i{width:9px;height:9px;border-radius:50%;background:#55605A}
+.mac .body{padding:18px 16px 20px;display:grid;gap:12px;justify-items:start}
+.mac .body img{width:44px;height:44px}
+.mac .body b{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;line-height:1.05}
+.flow{display:flex;align-items:center;gap:6px;width:86%}
+.flow span{flex:1;aspect-ratio:9/16;background:#fff;display:grid;align-content:start;gap:5px;padding:8px}
+.flow span i{display:block;height:6px;background:var(--ink);opacity:.15}
+.flow span i:first-child{opacity:.9;height:9px;width:70%;background:var(--em)}
+.flow b{color:var(--mint);font-weight:800}
+@media(max-width:860px){.sv-h,.tiles{grid-column:1/13}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:1/3}}
+
+/* process */
+.pr-h{grid-column:1/6}
+.pr-p{grid-column:7/12;align-self:end;color:var(--soft)}
+.acc{grid-column:1/13;display:flex;height:520px;margin-top:64px}
+.st{flex:1 1 0;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;transition:flex-grow .6s var(--ease)}
+.st[aria-expanded=true]{flex:5.6 1 0;cursor:default}
+.st .nm{position:absolute;left:20px;bottom:20px;font-size:1.25rem;font-weight:800;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;transition:opacity .2s}
+.st .in{position:absolute;inset:0;padding:32px;display:grid;grid-template-rows:auto 1fr auto;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .5s var(--ease)}
+.st[aria-expanded=true] .nm{opacity:0}
+.st[aria-expanded=true] .in{opacity:1;transform:none;transition-delay:.2s}
+.st .in h3{font-size:2.5rem;font-weight:800;letter-spacing:-.03em}
+.st .in p{max-width:36ch;font-size:1.125rem;align-self:end}
+.st .in small{display:block;margin-top:14px;font-size:var(--s-small);font-weight:500}
+.s1{background:var(--deep);color:var(--bone)}.s2{background:var(--em-lit);color:var(--bone)}.s3{background:#5FB98A;color:var(--ink)}.s4{background:#C4E8D2;color:var(--ink)}
+@media(max-width:760px){.pr-h,.pr-p{grid-column:1/13}.acc{flex-direction:column;height:auto}.st,.st[aria-expanded=true]{flex:none}.st{min-height:64px}.st .nm{writing-mode:horizontal-tb;transform:none;bottom:auto;top:20px;font-size:1.125rem}.st .in{position:relative;display:none;padding:22px 20px;opacity:1;transform:none}.st[aria-expanded=true] .in{display:grid}.st .in h3{font-size:1.75rem}}
+
+/* studio */
+.sd-clock{grid-column:1/8;align-self:center}
+.big{font-size:clamp(5rem,16vw,14rem);font-weight:800;letter-spacing:-.05em;line-height:.85;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .colon{display:inline-block;color:var(--gold);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.big small{font-size:.28em;letter-spacing:-.02em;margin-left:.15em;color:var(--bone)}
+.sd-sub{margin-top:18px;font-size:var(--s-lead);color:var(--soft);max-width:30ch}
+.sec{display:flex;gap:3px;margin-top:22px;height:8px;max-width:520px}
+.sec i{flex:1;background:rgba(244,243,236,.16);transition:background .3s}
+.sec i.on{background:var(--mint)}
+.sd-t{grid-column:9/13;align-self:center}
+.sd-t p{margin-top:20px}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--mint)}
+@media(max-width:860px){.sd-clock,.sd-t{grid-column:1/13}.sd-t{margin-top:40px}}
+
+/* faq */
+.fq-h{grid-column:1/5;position:sticky;top:96px;align-self:start}
+.fq-h p{margin-top:20px;max-width:28ch;color:var(--soft)}
+.fq{grid-column:5/13;display:grid;gap:8px}
+.fq details{background:var(--paper-2);transition:background .35s}
+.fq summary{list-style:none;cursor:pointer;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;font-size:1.25rem;font-weight:500}
+.fq summary::-webkit-details-marker{display:none}
+.fq details:not([open]) summary:hover{background:rgba(12,17,14,.04)}
+.pm{position:relative;width:16px;height:16px;flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:6.5px;width:16px;height:3px;background:currentColor;transition:transform .35s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+.fq details[open]{background:var(--em);color:var(--bone)}
+.fq details[open] .pm::after{transform:rotate(0)}
+.fq details p{padding:0 24px 24px;max-width:56ch;font-size:1.0625rem}
+.fq details[open] p{animation:swap .45s var(--ease) both}
+@media(max-width:860px){.fq-h,.fq{grid-column:1/13}.fq-h{position:static}.fq summary{font-size:1.125rem;padding:18px 20px}}
+
+/* cta */
+.cta h2{font-size:clamp(2.75rem,7.4vw,7rem);grid-column:1/13}
+.cta form{grid-column:1/13;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:clamp(1.25rem,3vw,2.5rem);font-weight:800;letter-spacing:-.02em}
+.cta input{flex:1 1 9em;min-height:2em;border:0;background:rgba(244,243,236,.08);padding:0 .5em;font-size:1em;font-weight:500;transition:background .25s}
+.cta input:focus{background:rgba(244,243,236,.14)}
+.cta input::placeholder{color:rgba(244,243,236,.45)}
+.cta form .btn{min-height:2em;font-size:1em;font-weight:800;padding:0 .8em}
+.cta .after{grid-column:1/13;margin-top:20px;max-width:60ch;color:var(--soft)}
+.cta .ok{grid-column:1/13;margin-top:12px;font-weight:500;min-height:1.5em;color:var(--mint)}
+
+/* footer */
+.ft{overflow:hidden;padding:clamp(64px,8vw,120px) var(--m) 0;background:var(--deep);color:var(--bone)}
+.places{grid-column:1/6;list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.places a,.places span{font-size:clamp(1.6rem,2.6vw,2.25rem);font-weight:800;letter-spacing:-.03em;color:var(--mint);text-decoration:none}
+.places a:hover{text-decoration:underline}
+.cols{grid-column:7/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cols h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+.cols ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.9375rem}
+.cols a{text-decoration:none;opacity:.85}
+.cols a:hover{opacity:1;text-decoration:underline}
+.legal{grid-column:1/13;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:72px;font-size:var(--s-small);opacity:.75}
+.giant{display:flex;font-size:clamp(6rem,30vw,30rem);font-weight:800;letter-spacing:-.06em;line-height:.8;margin:32px 0 -.12em -.04em;color:var(--em-lit);white-space:nowrap}
+.giant span{display:inline-block}
+@media(max-width:860px){.places,.cols{grid-column:1/13}.cols{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}}
+
+/* motion: nothing ever starts hidden */
+@media(prefers-reduced-motion:no-preference){
+.hero h1 span{animation:rise 1.1s var(--ease) both}
+.hero h1 .l2{animation-delay:.1s}
+.hero .foot{animation:rise 1.1s .22s var(--ease) both}
+.mq-t{animation:mq 38s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+@supports(animation-timeline:view()){
+.rv{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+.zm{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.giant span{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.giant span:nth-child(2){animation-range:entry 4% entry 84%}.giant span:nth-child(3){animation-range:entry 8% entry 88%}.giant span:nth-child(4){animation-range:entry 12% entry 92%}.giant span:nth-child(5){animation-range:entry 16% entry 96%}
+}
+}
+@media(prefers-reduced-motion:reduce){.caret,.big .colon,.pill.on .wave i{animation:none}}
+@keyframes rise{from{transform:translateY(.35em)}}
+@keyframes lift{from{opacity:.25;transform:translateY(32px)}}
+@keyframes zoom{from{transform:scale(.92) translateY(24px)}}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* doc views */
+.doc{padding:clamp(40px,6vw,88px) var(--m);max-width:1240px;margin:0 auto}
+.doc h1{font-size:clamp(2.5rem,5vw,4.25rem)}
+.doc>p.lead{margin-top:20px;max-width:60ch;font-size:var(--s-lead)}
+.doc h2{font-size:clamp(1.9rem,3.2vw,2.75rem);margin:72px 0 20px}
+.doc h3{font-size:1.25rem;margin:28px 0 8px;font-weight:800}
+.doc p,.doc li{max-width:72ch}
+.doc .soft2{color:var(--doc-soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{padding:8px 14px;background:var(--doc-tile);text-decoration:none;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.sw div{padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px var(--doc-line)}
+.sw b{font-size:1.25rem;font-weight:800}
+.sw span{font-size:var(--s-small);font-weight:500}
+.share{display:flex;height:56px;margin-top:8px;box-shadow:inset 0 0 0 1px var(--doc-line)}
+.seq{display:flex;height:86px;margin-top:8px}
+.seq div{flex:1;box-shadow:inset 0 0 0 1px var(--doc-line);display:flex;align-items:end;padding:8px;font-size:var(--s-small);font-weight:500}
+.spec{display:grid;gap:18px;margin-top:8px}
+.spec div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--doc-line)}
+.spec span{font-size:var(--s-small);color:var(--doc-soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.seq div{font-size:0;padding:0}}
+.panel{background:var(--doc-tile);padding:24px}
+.panel ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--doc-line)}
+th{font-weight:800}
+td:first-child{font-weight:500}
+.pri{display:inline-block;padding:1px 8px;font-size:var(--s-small);font-weight:800;white-space:nowrap}
+.p-h{background:var(--em);color:#fff}.p-m{background:var(--mint);color:var(--ink)}.p-l{background:var(--doc-line);color:var(--doc-ink)}
+.chip{display:inline-block;width:12px;height:12px;margin-right:8px;box-shadow:inset 0 0 0 1px var(--doc-line)}
+pre{background:#0C110E;color:#E9E8E1;padding:20px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.copy{margin:0 0 8px;min-height:40px;padding:0 16px;background:var(--doc-ink);color:var(--doc-bg);border:0;cursor:pointer;font-weight:500}
+ol.steps{padding-left:22px;display:grid;gap:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--doc-line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:800}}
+</style>
+</head>
+<body>
+<header class="cbar">
+  <b>WUSLA redesign concept</b>
+  <nav aria-label="Concept views">
+    <a href="#home" data-v="home">Homepage prototype</a>
+    <a href="#system" data-v="system">Design system</a>
+    <a href="#seo" data-v="seo">SEO, AEO &amp; GEO plan</a>
+  </nav>
+</header>
+
+<!-- ============ HOMEPAGE PROTOTYPE ============ -->
+<div class="view" id="v-home">
+<header class="hd" id="hd">
+  <a class="wm" href="#home" aria-label="WUSLA home">WUSLA</a>
+  <nav aria-label="Main">
+    <a href="#hams">Hams</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#studio">Studio</a>
+  </nav>
+  <a class="btn" href="#contact">Start a project</a>
+  <button class="mb" id="mb" aria-expanded="false" aria-controls="mp">Menu</button>
+  <div class="mpanel" id="mp"><a href="#hams">Hams</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#studio">Studio</a><a href="#faq">FAQ</a></div>
+</header>
+
+<main>
+<section class="ch c-deep hero" data-c="deep" aria-labelledby="h1">
+  <h1 id="h1"><span class="l1">Made to</span><span class="l2">be used.</span></h1>
+  <div class="foot">
+    <p class="clock" id="clock"><span class="dot"></span>Kerala, India</p>
+    <div class="say">
+      <p>WUSLA is an independent software studio in Kerala, India. We design and build web, mobile and desktop software, including Hams, our own voice-typing app.</p>
+      <div class="acts"><a class="btn" href="#contact">Start a project <span class="ar">→</span></a><a class="tl" href="#hams">Meet Hams</a></div>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div><div class="mq-t" id="mq2"></div></div>
+</section>
+
+<section class="ch c-paper" id="start" data-c="paper" aria-labelledby="ctl">
+  <div class="g">
+    <div class="ctl-h rv">
+      <h2 class="h2" id="ctl">Start from your <span class="word" id="word">idea.</span></h2>
+      <p class="lead">Pick what you have today. We'll show you where the work begins and what you get from it.</p>
+    </div>
+    <div class="seg" role="group" aria-label="What do you have today?" id="seg">
+      <span class="ind" id="ind" aria-hidden="true"></span>
+      <button aria-pressed="true" data-k="idea">An idea</button>
+      <button aria-pressed="false" data-k="designs">Designs</button>
+      <button aria-pressed="false" data-k="product">A live product</button>
+      <button aria-pressed="false" data-k="system">An old system</button>
+    </div>
+    <div class="plan" id="plan" aria-live="polite">
+      <div><h3 id="pl-t">Find your first release.</h3><p id="pl-c" class="soft"></p></div>
+      <div><h3>What you get</h3><ul id="pl-o"></ul></div>
+      <div><h3>Closest real work</h3><p id="pl-w"></p><p style="margin-top:18px"><a class="btn" href="#contact">Start with this <span class="ar">→</span></a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-hams" id="hams" data-c="hams" aria-labelledby="hm">
+  <div class="g">
+    <div class="hm-t rv">
+      <div class="hm-id"><img src="assets/hams-icon.png" alt="" width="256" height="256"><span>Hams</span></div>
+      <h2 class="h2" id="hm" style="font-size:clamp(2.5rem,5vw,4.5rem)">You talk. Hams types.</h2>
+      <p class="lead">Our first product. Hold a key on your Mac and talk. Hams writes it clean, without the ums, straight into the app you were in. The speech model runs on your Mac, so your voice stays with you.</p>
+      <ul class="status">
+        <li><b>Mac</b><span class="live"><span class="dot" style="background:var(--mint)"></span>Free download</span></li>
+        <li><b>Android keyboard</b><span>Coming soon to Google Play</span></li>
+        <li><b>Windows</b><span>In progress</span></li>
+      </ul>
+      <div class="acts"><a class="btn" href="https://hams.wusla.co/" target="_blank" rel="noopener">Visit hams.wusla.co <span class="ar">→</span></a><span class="small soft">Hams (همس) is Arabic for a whisper.</span></div>
+    </div>
+    <div class="hm-demo zm">
+      <div class="app" data-ui>
+        <div class="bar"><i></i><i></i><i></i><span id="d-app">Slack · #design</span></div>
+        <div class="pane">
+          <div><p class="lbl">Heard</p><p class="heard" id="d-heard"></p></div>
+          <div><p class="lbl">Written</p><p class="written" id="d-written"></p></div>
+          <div class="foot2"><span class="pill" id="d-pill"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="d-state">Listening</span></span><span class="toast" id="d-toast">Pasted into Slack</span></div>
+        </div>
+      </div>
+      <div class="demo-ctl"><span>A recreation of Hams's clean-up, running in this page.</span><button id="d-play" aria-pressed="true">Pause</button></div>
+    </div>
+    <div class="more rv"><p>Two more applications of our own are in private development. Each will appear here when it's useful in public.</p><a class="tl" href="#contact">Hear when the next one ships</a></div>
+  </div>
+</section>
+
+<section class="ch c-paper" id="work" data-c="paper" aria-labelledby="wk">
+  <div class="g">
+    <div class="wk-h rv">
+      <h2 class="h2" id="wk">Client work you can open.</h2>
+      <p class="lead">Four projects, each at its real address. One is archived, and we say so.</p>
+    </div>
+    <ul class="wk-list" id="wklist"></ul>
+    <div class="wk-stage" aria-hidden="true">
+      <div class="frame" id="wkframe"></div>
+      <div class="wk-cap small"><span id="wkcap"></span><a class="tl" id="wkopen" href="#" target="_blank" rel="noopener">Open the live site</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-ink" id="services" data-c="ink" aria-labelledby="sv">
+  <div class="g">
+    <div class="sv-h rv">
+      <h2 class="h2" id="sv" style="font-size:clamp(2.5rem,4.2vw,3.5rem)">What we build.</h2>
+      <p>Five kinds of software, one team from the first decision to the release. Each has its own page with the details.</p>
+    </div>
+    <div class="tiles">
+      <a class="tile wide rv" href="#services"><div class="art t-deep"><div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>sportify-wafy-sports.vercel.app</span></div><img src="assets/wafy-sports.webp" alt="The WAFY Sports results web app" width="1200" height="833" loading="lazy"></div></div><h3>Web applications</h3><p>Results and standings for WAFY Sports.</p></a>
+      <a class="tile rv" href="#services"><div class="art t-mint"><div class="phone"><img src="assets/muzari.webp" alt="The Muzari Exports site at phone size" width="1200" height="833" loading="lazy"></div></div><h3>Mobile apps</h3><p>The Hams keyboard for Android is next.</p></a>
+      <a class="tile rv" href="#services"><div class="art t-paper"><div class="frame shot"><div class="bar"><i></i><i></i><i></i><span>bewingoindia.com</span></div><img src="assets/bewingo-india.webp" alt="The BeWingo India spice export website" width="1200" height="833" loading="lazy"></div></div><h3>Business websites</h3><p>From spice catalogue to export enquiry.</p></a>
+      <a class="tile rv" href="#hams"><div class="art t-hams"><div class="mac"><div class="bar"><i></i><i></i><i></i></div><div class="body"><img src="assets/hams-icon.png" alt="" width="256" height="256"><b>Hams for Mac</b><span class="pill on"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>Listening</span></div></div></div><h3>Desktop software</h3><p>Hams runs its speech model on your Mac.</p></a>
+      <a class="tile rv" href="#services"><div class="art t-em"><div class="flow"><span><i></i><i></i><i></i></span><b>→</b><span><i></i><i></i><i></i><i></i></span><b>→</b><span><i></i><i></i></span></div></div><h3>Product and UX design</h3><p>Flows tested before code is written.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-paper2" id="process" data-c="paper2" aria-labelledby="pr">
+  <div class="g">
+    <h2 class="h2 pr-h rv" id="pr">How the work moves.</h2>
+    <p class="lead pr-p rv">Four stages, each ending in something you can hold. You can stop after any of them and keep what was made.</p>
+    <div class="acc rv" id="acc"></div>
+  </div>
+</section>
+
+<section class="ch c-em" id="studio" data-c="em" aria-labelledby="sd">
+  <div class="g">
+    <div class="sd-clock rv">
+      <p class="big" id="big">--<span class="colon">:</span>--</p>
+      <p class="sd-sub" id="sdsub">in Kerala, India</p>
+      <div class="sec" id="sec" aria-hidden="true"></div>
+    </div>
+    <div class="sd-t rv">
+      <h2 class="h2" id="sd" style="font-size:clamp(2.5rem,4.6vw,4rem)">Made in Kerala.</h2>
+      <p>A small, independent studio. The people who talk to you are the people who build your software.</p>
+      <ul class="facts">
+        <li>Based in Kerala, India</li>
+        <li>We work in English and Malayalam</li>
+        <li>Your code and designs are yours</li>
+        <li>Open source at github.com/wusla-org</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ch c-paper" id="faq" data-c="paper" aria-labelledby="fqh">
+  <div class="g">
+    <div class="fq-h"><h2 class="h2" id="fqh" style="font-size:clamp(2.5rem,4.4vw,3.75rem)">Fair questions.</h2><p>Straight answers before you write to us.</p></div>
+    <div class="fq" id="fq"></div>
+  </div>
+</section>
+
+<section class="ch c-ink cta" id="contact" data-c="ink" aria-labelledby="ct">
+  <div class="g">
+    <h2 id="ct" class="rv">Tell us what needs to move.</h2>
+    <form id="cf" novalidate>
+      <label for="em" style="position:absolute;left:-9999px">Your email</label>
+      <input id="em" type="email" placeholder="you@company.com" autocomplete="email" required>
+      <button class="btn" type="submit">Send <span class="ar">→</span></button>
+    </form>
+    <p class="ok" id="ok" aria-live="polite"></p>
+    <p class="after">We reply from Kerala, in English or Malayalam. Prefer to write first? hello@wusla.co, or fill in a short project brief.</p>
+  </div>
+</section>
+</main>
+
+<footer class="ft" data-c="deep">
+  <div class="g">
+    <ul class="places">
+      <li><a href="mailto:hello@wusla.co">hello@wusla.co</a></li>
+      <li><a href="https://github.com/wusla-org">github.com/wusla-org</a></li>
+      <li><span>Kerala, India</span></li>
+    </ul>
+    <div class="cols">
+      <div><h3>Products</h3><ul><li><a href="https://hams.wusla.co/">Hams for Mac</a></li><li><a href="#hams">Hams for Android</a></li></ul></div>
+      <div><h3>Work</h3><ul><li><a href="#work">BeWingo India</a></li><li><a href="#work">Muzari Exports</a></li><li><a href="#work">WAFY Sports</a></li><li><a href="#work">PG Campus</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="#services">Web apps</a></li><li><a href="#services">Mobile apps</a></li><li><a href="#services">Websites</a></li><li><a href="#services">Desktop</a></li><li><a href="#services">Product design</a></li></ul></div>
+      <div><h3>Studio</h3><ul><li><a href="#studio">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Start a project</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 WUSLA. Independent software studio, Kerala, India.</span><a href="#home">Back to top</a></div>
+  </div>
+  <div class="giant" aria-hidden="true"><span>w</span><span>u</span><span>s</span><span>l</span><span>a</span></div>
+</footer>
+</div>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<div class="view" id="v-system"><div class="doc">
+  <h1>Emerald, kept for the moments that matter</h1>
+  <p class="lead">Emerald is the brand, so it is used the way a jeweller uses a stone: in a few large, deep fields where it counts. Warm paper and near-black ink carry everything else, and mint is the one bright note for actions on dark ground.</p>
+  <div class="toc"><a href="#sys-idea">Idea</a><a href="#sys-colour">Colour</a><a href="#sys-type">Type</a><a href="#sys-motion">Motion</a><a href="#sys-parts">Components</a><a href="#sys-map">Site map</a><a href="#sys-build">Building it in Nuxt</a></div>
+
+  <h2 id="sys-idea">Why it stands out</h2>
+  <div class="two">
+    <div class="panel"><ul><li><b>Two live things, both true.</b> The start control (pick what you have, see where the work begins) and Hams typing in its own window. Most studios show mock dashboards; WUSLA shows its own product working.</li><li><b>Live Kerala time</b> as the studio's picture: a real place and real people without a stock photo.</li><li><b>Real addresses everywhere.</b> Every client project sits in a browser frame with its real URL, and the hero ticker lists them.</li></ul></div>
+    <div class="panel"><ul><li>One typeface, two weights in use. Headlines never run past two lines.</li><li>No gradients, glass, glows, eyebrow labels, icon cards or invented numbers.</li><li>Emerald fields never sit next to each other; paper or ink always separates them.</li><li>The sticky header takes the colour of the chapter under it.</li></ul></div>
+  </div>
+
+  <h2 id="sys-colour">Colour</h2>
+  <p class="soft2">Contrast ratios are worked out live from the hex values. The bar under the swatches shows roughly how much of the homepage each colour covers.</p>
+  <div class="sw" id="sw"></div>
+  <h3>Share of the homepage</h3>
+  <div class="share" id="share"></div>
+  <h3>Homepage chapter order</h3>
+  <div class="seq" id="seq"></div>
+
+  <h2 id="sys-type">Type: Cabinet Grotesk</h2>
+  <p class="soft2">A free Indian Type Foundry face (Fontshare licence, commercial use allowed). Self-host three woff2 files, about 60 KB in all. It replaces Geist, Newsreader, Manrope and IBM Plex Mono.</p>
+  <div class="spec">
+    <div><span>Hero · 800 · 80–216px</span><b style="font-size:clamp(3rem,9vw,6.5rem);font-weight:800;letter-spacing:-.045em;line-height:.85">Made to</b></div>
+    <div><span>Heading · 800 · 40–88px</span><b style="font-size:var(--s-head);font-weight:800;letter-spacing:-.035em;line-height:.92">Made in Kerala.</b></div>
+    <div><span>Lead · 400 · 20–26px</span><p style="font-size:var(--s-lead);line-height:1.35">Four projects, each at its real address.</p></div>
+    <div><span>Body · 400 · 17–19px</span><p>Five kinds of software, one team from the first decision to the release.</p></div>
+    <div><span>Small · 500 · 13–14px</span><p class="small" style="font-weight:500">A recreation of Hams's clean-up, running in this page.</p></div>
+  </div>
+
+  <h2 id="sys-motion">Motion</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Where</th><th>What moves</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Where">Hero</td><td data-l="What">The two headline lines and the text rise in, staggered; a slow ticker of real client and product addresses runs along the bottom and pauses under the pointer.</td><td data-l="Why">Arrival, and proof before the first scroll</td></tr>
+      <tr><td data-l="Where">Start control</td><td data-l="What">The emerald marker slides to the chosen option; the heading's last word and the three answer columns swap in.</td><td data-l="Why">Feedback on the one choice</td></tr>
+      <tr><td data-l="Where">Hams</td><td data-l="What">The listening pill pulses, heard words appear, the ums are struck through, the clean text types out and "Pasted into Slack" lands. Three real examples loop; one button pauses it.</td><td data-l="Why">Shows the product working instead of describing it</td></tr>
+      <tr><td data-l="Where">Work</td><td data-l="What">Names slide right as you point at them, and the large preview swaps with a short lift.</td><td data-l="Why">Ties each name to its live site</td></tr>
+      <tr><td data-l="Where">Sections</td><td data-l="What">Headings and text lift into place as they scroll in; the Hams window grows from 92% to full size.</td><td data-l="Why">Reading order, never hiding text</td></tr>
+      <tr><td data-l="Where">Process</td><td data-l="What">The open stage widens and its text rises once the panel settles.</td><td data-l="Why">One stage at a time</td></tr>
+      <tr><td data-l="Where">Studio</td><td data-l="What">The live Kerala clock; the gold colon breathes, and a bar of twelve cells fills through each minute.</td><td data-l="Why">A real place, right now</td></tr>
+      <tr><td data-l="Where">Footer</td><td data-l="What">The giant wordmark's letters rise one after another as the page ends.</td><td data-l="Why">A designed close</td></tr>
+    </tbody>
+  </table></div>
+  <p class="soft2" style="margin-top:12px">Only transform and opacity animate. Under reduced motion everything is still, and the Hams demo shows finished examples with a Next button.</p>
+
+  <h2 id="sys-parts">Components</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Part</th><th>Rule</th><th>Replaces today</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Part">Button</td><td data-l="Rule">Square corners, flat fill, 48px tall: emerald on light ground, mint on dark. The arrow nudges on hover.</td><td data-l="Replaces">Pill buttons with tinted borders</td></tr>
+      <tr><td data-l="Part">Header</td><td data-l="Rule">Plain bar: wordmark, five links, one action. It takes the colour of the chapter beneath it. On phones: wordmark, action, Menu.</td><td data-l="Replaces">Floating rounded nav pill</td></tr>
+      <tr><td data-l="Part">Chapter</td><td data-l="Rule">Full-bleed field, 12-column grid, equal margins, no dividers, one idea per chapter.</td><td data-l="Replaces">Cream bands with thin rules</td></tr>
+      <tr><td data-l="Part">Product window</td><td data-l="Rule">Our own product is shown as its real interface, built in HTML and working.</td><td data-l="Replaces">"Three apps in development" text panel</td></tr>
+      <tr><td data-l="Part">Browser frame</td><td data-l="Rule">The only way client work appears: a real screenshot with its real URL in the bar.</td><td data-l="Replaces">Scroll-pinned card rail</td></tr>
+      <tr><td data-l="Part">FAQ tile</td><td data-l="Rule">Filled tile, one open at a time, opens to emerald.</td><td data-l="Replaces">Hairline list</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sys-map">Site map</h2>
+  <p class="soft2">The service, product and case-study pages are where most of the search value is.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Page</th><th>URL</th><th>Opens on</th><th>Job</th></tr></thead>
+    <tbody id="map"></tbody>
+  </table></div>
+
+  <h2 id="sys-build">Building it in Nuxt</h2>
+  <ol class="steps">
+    <li><b>Tokens.</b> Replace the tokens in <code>main.css</code> and <code>wusla.css</code> with the palette above, the five type steps and one radius (0).</li>
+    <li><b>Shell.</b> New <code>SiteHeader</code> (chapter-aware colour), <code>SiteFooter</code>, and a <code>Chapter</code> wrapper that takes a colour prop.</li>
+    <li><b>Homepage.</b> <code>HomeHero</code>, <code>HomeStart</code>, <code>HomeHams</code>, <code>HomeWork</code>, <code>HomeServices</code>, <code>HomeProcess</code>, <code>HomeStudio</code>, <code>HomeFaq</code>, <code>HomeContact</code>, all reading from <code>content/*.ts</code>.</li>
+    <li><b>Products.</b> A new <code>content/products.ts</code> holding Hams (platforms, status, URL), used by the homepage, <code>/products/hams</code>, the schema and llms.txt.</li>
+    <li><b>New pages.</b> <code>/services</code> and five service pages; <code>/work/[slug]</code> with 301 redirects from <code>/portfolio/*</code>.</li>
+    <li><b>Contact.</b> The homepage email field carries over to <code>/start</code> pre-filled, so the existing Resend handler stays as it is.</li>
+    <li><b>Remove.</b> GSAP, the Reveal components, three font families, and the five unused reference PNGs in <code>public/assets</code>. Motion moves to CSS scroll timelines with a small script fallback.</li>
+  </ol>
+</div></div>
+
+<!-- ============ SEO / AEO / GEO ============ -->
+<div class="view" id="v-seo"><div class="doc">
+  <h1>Search, answers and AI citations</h1>
+  <p class="lead">The current site has a sound base: canonicals, a sitemap, robots, FAQ schema, breadcrumbs and an unusually good llms.txt. What holds it back is too few pages to rank with, thin proof, a share image that is just the logo, and copy that still says all three products are private when Hams is already out.</p>
+  <div class="toc"><a href="#seo-audit">Audit</a><a href="#seo-hams">Hams and the subdomain</a><a href="#seo-map">Page and query map</a><a href="#seo-schema">Structured data</a><a href="#seo-aeo">AEO</a><a href="#seo-geo">GEO</a><a href="#seo-tech">Technical</a><a href="#seo-plan">Rollout</a></div>
+
+  <h2 id="seo-audit">Audit of the live code</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>What I found</th><th>Fix</th></tr></thead><tbody id="audit"></tbody></table></div>
+
+  <h2 id="seo-hams">Hams and the subdomain</h2>
+  <div class="two">
+    <div class="panel"><ul>
+      <li><b>Link both ways.</b> hams.wusla.co is a subdomain, which search engines treat almost as a separate site. Link to it from the homepage, footer and a <code>/products/hams</code> page, and have Hams link back to wusla.co with "Made by WUSLA".</li>
+      <li><b>One SoftwareApplication entity</b> with the same <code>@id</code> on both sites, its <code>publisher</code> pointing at the WUSLA organisation.</li>
+      <li><b>Say "Hams by WUSLA"</b> in titles and descriptions so the two names are learned together.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li><b>Keep facts identical</b> across both sites and llms.txt: free; macOS 12 or later; Apple Silicon and Intel; Android keyboard coming soon to Google Play; Windows in progress.</li>
+      <li><b>Answer the product questions people search</b> on wusla.co too: "free voice typing for Mac", "offline dictation Mac", "Whisper dictation app".</li>
+      <li><b>When the Play listing goes live,</b> add it to the schema's <code>sameAs</code> and to the status list on both sites the same day.</li>
+    </ul></div>
+  </div>
+
+  <h2 id="seo-map">Page and query map</h2>
+  <p class="soft2">One main search intent per page, so pages never compete with each other. Check real volumes in Search Console and Google Keyword Planner before you lock the copy.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Main intent</th><th>Title tag (under 60 characters)</th></tr></thead><tbody id="kw"></tbody></table></div>
+
+  <h2 id="seo-schema">Structured data: one linked graph</h2>
+  <p>Today each page adds separate blocks. Join them into one <code>@graph</code> with stable <code>@id</code>s, so search engines and AI models read one entity, WUSLA, that publishes Hams, offers the services and made the client work.</p>
+  <button class="copy" id="cpy">Copy JSON-LD</button>
+  <pre id="ld"></pre>
+
+  <h2 id="seo-aeo">AEO: be the answer</h2>
+  <div class="two">
+    <div class="panel"><ul>
+      <li><b>Answer first.</b> Each page opens with two plain sentences that answer its main question.</li>
+      <li><b>Questions as headings,</b> written as people ask them: "Who owns the code?", "Does Hams work offline?"</li>
+      <li><b>A visible FAQ on every service, product and case-study page,</b> 4–6 questions each, marked up with FAQPage. Google shows FAQ rich results only for a few authority sites now, but answer engines and AI overviews still lift these blocks.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li><b>One fact, one wording.</b> "WUSLA, an independent software studio in Kerala, India" everywhere: titles, schema, llms.txt, GitHub, LinkedIn.</li>
+      <li><b>Lists and tables for comparable facts:</b> platforms, stack, what each stage produces.</li>
+      <li><b>Dates on proof.</b> "Live as of December 2026" on each case study, updated by a build-time link check.</li>
+    </ul></div>
+  </div>
+
+  <h2 id="seo-geo">GEO: get cited by AI assistants</h2>
+  <div class="two">
+    <div class="panel"><ul>
+      <li><b>Update llms.txt now:</b> it says all three applications are private. Name Hams, link hams.wusla.co, and say two remain private. Then generate llms.txt and a new llms-full.txt from <code>content/*.ts</code> at build time so they can't drift.</li>
+      <li><b>Ask each client for a "Site by WUSLA" footer link</b> on bewingoindia.com, muzari.in and the WAFY app.</li>
+      <li><b>Confirm the sameAs profiles.</b> twitter.com/wusla and linkedin.com/company/wusla are in the schema today; if either belongs to someone else, it merges you with the wrong entity.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li><b>List Hams where people find Mac apps:</b> Product Hunt, AlternativeTo, Mac app directories, and the GitHub repository's README linking both sites.</li>
+      <li><b>Claim the studio's profiles:</b> Google Business Profile as a service-area business, LinkedIn, Clutch and GoodFirms, all with the same one-line description.</li>
+      <li><b>Bing Webmaster Tools and IndexNow</b> for both wusla.co and hams.wusla.co; several AI assistants search through Bing's index.</li>
+    </ul></div>
+  </div>
+
+  <h2 id="seo-tech">Technical checklist</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Target</th><th>How</th></tr></thead><tbody id="tech"></tbody></table></div>
+
+  <h2 id="seo-plan">Rollout</h2>
+  <ol class="steps">
+    <li><b>Quick fixes, day 1.</b> Update llms.txt, the FAQ and the schema for Hams; check the sameAs profiles; remove the unused PNGs.</li>
+    <li><b>Foundations, week 1.</b> Tokens, font, header, footer, Chapter component; the @graph schema, titles, 1200×630 share images, <code>en-IN</code>.</li>
+    <li><b>Homepage, week 2.</b> All nine chapters, the start control and the Hams demo. Check with Lighthouse and the Rich Results Test before merging.</li>
+    <li><b>Services, product and work, weeks 3–4.</b> Five service pages, <code>/products/hams</code>, four longer case studies, and the <code>/portfolio</code> → <code>/work</code> redirects.</li>
+    <li><b>Inner pages and off-site, week 5 onward.</b> Studio, Start and Open source in the new system; client links, directory listings, Bing; review Search Console monthly.</li>
+  </ol>
+  <p class="soft2" style="margin-top:28px">The weeks assume one person working part-time. Nothing here promises a ranking; it removes what holds the site back and gives each page one clear job.</p>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* header colours per chapter: ground, text, button, button text */
+const chap={deep:["#0A3B2A","#F4F3EC","#8EE3B1","#0C110E"],em:["#0E5138","#F4F3EC","#8EE3B1","#0C110E"],hams:["#0F1311","#F4F3EC","#8EE3B1","#08261A"],ink:["#0C110E","#F4F3EC","#8EE3B1","#0C110E"],paper:["#F6F5F0","#0C110E","#0E5138","#F4F3EC"],paper2:["#ECEAE2","#0C110E","#0E5138","#F4F3EC"]};
+const hd=$("#hd");
+function paintHeader(){
+  const y=hd.getBoundingClientRect().bottom;
+  let pick="deep";
+  for(const s of document.querySelectorAll("#v-home [data-c]")){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){pick=s.dataset.c;break}}
+  const c=chap[pick];
+  hd.style.setProperty("--hb",c[0]);hd.style.setProperty("--hi",c[1]);hd.style.setProperty("--ha",c[2]);hd.style.setProperty("--hai",c[3]);
+}
+addEventListener("scroll",paintHeader,{passive:true});
+$("#mb").addEventListener("click",e=>{const o=$("#mp").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)});
+$("#mp").addEventListener("click",()=>{$("#mp").classList.remove("open");$("#mb").setAttribute("aria-expanded","false")});
+
+/* ticker of real addresses */
+const addr=["hams.wusla.co","bewingoindia.com","muzari.in","sportify-wafy-sports.vercel.app","github.com/wusla-org"];
+const mqHtml=addr.map((a,i)=>i===0?"<b>"+esc(a)+"</b>":"<span>"+esc(a)+"</span>").join("");
+$("#mq").innerHTML=mqHtml+mqHtml;$("#mq2").innerHTML=mqHtml+mqHtml;
+
+/* clocks */
+const sec=$("#sec");sec.innerHTML="<i></i>".repeat(12);
+function tick(){
+  const now=new Date();
+  const parts=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).formatToParts(now);
+  const g=t=>(parts.find(p=>p.type===t)||{}).value||"";
+  const day=new Intl.DateTimeFormat("en-GB",{weekday:"long",timeZone:"Asia/Kolkata"}).format(now);
+  const mine=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(now);
+  const same=-now.getTimezoneOffset()===330;
+  const ap=g("dayPeriod").toLowerCase();
+  $("#clock").innerHTML='<span class="dot"></span>It\'s <b>'+esc(g("hour")+":"+g("minute")+" "+ap)+"</b> on "+esc(day)+" in Kerala.";
+  $("#big").innerHTML=esc(g("hour"))+'<span class="colon">:</span>'+esc(g("minute"))+"<small>"+esc(ap)+"</small>";
+  $("#sdsub").textContent=day+" in Kerala, India. "+(same?"Same time zone as you.":"That's "+mine+" where you are.");
+  const s=+g("second");sec.querySelectorAll("i").forEach((c,i)=>c.classList.toggle("on",i<=Math.floor(s/5)));
+}
+tick();setInterval(tick,1000);
+
+/* start control */
+const W={bewingo:{n:"BeWingo India",u:"https://bewingoindia.com/",d:"A digital home for Kerala spices, from catalogue to export enquiry."},muzari:{n:"Muzari Exports",u:"https://muzari.in/",d:"Indian produce presented to international buyers."},wafy:{n:"WAFY Sports",u:"https://sportify-wafy-sports.vercel.app/",d:"Event information, results and standings in one web app."}};
+const P={
+  idea:{w:"idea.",t:"Find your first release.",c:"Turn an opportunity into a focused product, a useful first journey, and a practical plan to build it.",o:["Product direction","Experience prototype","Release scope"],r:"bewingo"},
+  designs:{w:"designs.",t:"Build with a clear direction.",c:"Bring the product into production with a team that connects the decisions, the details and the delivery.",o:["Web and mobile development","Technical foundations","Release support"],r:"muzari"},
+  product:{w:"product.",t:"Make the product work better.",c:"Find the friction in your existing experience and improve the workflows that matter most to the people using it.",o:["Experience review","Interaction design","Product improvements"],r:"wafy"},
+  system:{w:"system.",t:"Untangle what holds you back.",c:"An important constraint in architecture, data, performance or delivery, worked through before anything is rebuilt.",o:["Technical review","Rebuild plan","Staged releases"],r:null}
+};
+const seg=$("#seg"),ind=$("#ind");
+function placeInd(){
+  const b=seg.querySelector('[aria-pressed="true"]');if(!b||!b.offsetWidth)return;
+  ind.style.width=b.offsetWidth+"px";ind.style.height=b.offsetHeight+"px";
+  ind.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";
+}
+function setPlan(k,anim){
+  const p=P[k];
+  seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  placeInd();
+  $("#word").textContent=p.w;$("#pl-t").textContent=p.t;$("#pl-c").textContent=p.c;
+  $("#pl-o").innerHTML=p.o.map(x=>"<li>"+esc(x)+"</li>").join("");
+  $("#pl-w").innerHTML=p.r?'<a class="tl" href="'+esc(W[p.r].u)+'" target="_blank" rel="noopener">'+esc(W[p.r].n)+"</a>. "+esc(W[p.r].d):"We'll walk you through comparable work on a call.";
+  if(anim&&!reduce){const pl=$("#plan");pl.classList.remove("swap");void pl.offsetWidth;pl.classList.add("swap")}
+}
+seg.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setPlan(b.dataset.k,true)});
+seg.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const bs=[...seg.querySelectorAll("button")];let i=bs.indexOf(document.activeElement);if(i<0)return;i=(i+(e.key==="ArrowRight"?1:-1)+bs.length)%bs.length;bs[i].focus();setPlan(bs[i].dataset.k,true)});
+const roSeg=new ResizeObserver(placeInd);roSeg.observe(seg);
+setPlan("idea",false);
+
+/* hams demo: examples taken from hams.wusla.co */
+const demos=[
+  {app:"Slack · #design",to:"Slack",heard:"um pushed the overlay fix uh can you pull and check it on your intel machine",drop:["um","uh"],out:"Pushed the overlay fix, can you pull and check it on your Intel machine"},
+  {app:"Mail · Re: Launch notes",to:"Mail",heard:"hi priya thanks for the notes um yeah I'll send the draft by friday",drop:["um","yeah"],out:"Hi Priya,\n\nThanks for the notes. I'll send the draft by Friday."},
+  {app:"WhatsApp · Sam",to:"WhatsApp",heard:"uh running ten minutes late save me a seat",drop:["uh"],out:"Running ten minutes late, save me a seat"}
+];
+const dh=$("#d-heard"),dw=$("#d-written"),pill=$("#d-pill"),st=$("#d-state"),toast=$("#d-toast"),dapp=$("#d-app"),play=$("#d-play");
+let di=0,playing=false,timer=null,run_id=0;
+const wait=ms=>new Promise(r=>{timer=setTimeout(r,ms)});
+const marked=d=>d.heard.split(" ").map(w=>d.drop.includes(w)?"<s>"+esc(w)+"</s>":esc(w)).join(" ");
+function finished(d){dapp.textContent=d.app;dh.innerHTML=marked(d);dw.textContent=d.out;toast.textContent="Pasted into "+d.to;toast.classList.add("on");pill.classList.remove("on");st.textContent="Done"}
+async function run(id){
+  while(playing&&id===run_id){
+    const d=demos[di];const words=d.heard.split(" ");
+    dapp.textContent=d.app;dh.innerHTML="";dw.innerHTML='<span class="caret"></span>';toast.classList.remove("on");toast.textContent="Pasted into "+d.to;
+    pill.classList.add("on");st.textContent="Listening";
+    for(let i=0;i<words.length;i++){if(id!==run_id)return;dh.innerHTML+=(i?" ":"")+esc(words[i]);await wait(170)}
+    pill.classList.remove("on");st.textContent="Cleaning up";await wait(500);if(id!==run_id)return;
+    dh.innerHTML=marked(d);await wait(600);if(id!==run_id)return;
+    st.textContent="Writing";
+    for(let i=1;i<=d.out.length;i++){if(id!==run_id)return;dw.innerHTML=esc(d.out.slice(0,i))+'<span class="caret"></span>';await wait(24)}
+    dw.textContent=d.out;toast.classList.add("on");st.textContent="Done";await wait(2400);if(id!==run_id)return;
+    di=(di+1)%demos.length;
+  }
+}
+function setPlay(p){playing=p;run_id++;clearTimeout(timer);play.textContent=p?"Pause":"Play";play.setAttribute("aria-pressed",String(p));if(p)run(run_id);else finished(demos[di])}
+if(reduce){finished(demos[0]);play.textContent="Next example";play.removeAttribute("aria-pressed");play.addEventListener("click",()=>{di=(di+1)%demos.length;finished(demos[di])})}
+else{play.addEventListener("click",()=>setPlay(!playing));setPlay(true)}
+
+/* work */
+const work=[
+  {n:"BeWingo India",c:"Brand website · Export",s:"A distinct digital home for Kerala spices and global trade.",u:"https://bewingoindia.com/",img:"assets/bewingo-india.webp",live:true,stack:"Next.js, TypeScript, Tailwind CSS"},
+  {n:"Muzari Exports",c:"Business website · Agriculture",s:"Connecting Indian produce with international buyers.",u:"https://muzari.in/",img:"assets/muzari.webp",live:true,stack:"React, Node.js, Tailwind CSS"},
+  {n:"WAFY Sports",c:"Web application · Sport",s:"A shared place to follow competition and live results.",u:"https://sportify-wafy-sports.vercel.app/",img:"assets/wafy-sports.webp",live:true,stack:"React, Next.js, Vercel"},
+  {n:"PG Campus Kalikav",c:"Web application · Campus",s:"Accommodation listings, room bookings and resident coordination.",u:"https://pgcampuskalikav.vercel.app/",img:null,live:false,stack:"Next.js, Vercel, TypeScript"}
+];
+const host=u=>u.replace(/^https?:\/\//,"").replace(/\/$/,"");
+const shot=w=>w.img?'<div class="frame"><div class="bar"><i></i><i></i><i></i><span>'+esc(host(w.u))+'</span></div><img src="'+esc(w.img)+'" alt="The '+esc(w.n)+' website, built by WUSLA" width="1200" height="833" loading="lazy"></div>':'<div class="arch"><b>Archived</b><span>The public demo was offline when we checked in September 2026. Ask us and we will walk you through it.</span></div>';
+$("#wklist").innerHTML=work.map((w,i)=>'<li data-i="'+i+'"'+(i===0?' class="on"':"")+'><a class="wk-name" href="'+esc(w.u)+'" target="_blank" rel="noopener">'+esc(w.n)+'</a><div class="wk-meta"><span class="tag'+(w.live?"":" off")+'">'+(w.live?"Live":"Archived")+"</span><span>"+esc(w.c)+"</span><span>"+esc(host(w.u))+"</span></div><p>"+esc(w.s)+'</p><div class="wk-shot">'+shot(w)+"</div></li>").join("");
+let cur=-1;
+function showWork(i){
+  if(i===cur)return;cur=i;const w=work[i];
+  document.querySelectorAll("#wklist li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
+  const f=$("#wkframe");f.innerHTML=shot(w);if(!reduce){f.classList.remove("in");void f.offsetWidth;f.classList.add("in")}
+  $("#wkcap").textContent=w.stack;
+  const o=$("#wkopen");o.href=w.u;o.textContent=w.live?"Open "+host(w.u):"Demo offline";o.style.visibility=w.live?"visible":"hidden";
+}
+$("#wklist").addEventListener("mouseover",e=>{const li=e.target.closest("li");if(li)showWork(+li.dataset.i)});
+$("#wklist").addEventListener("focusin",e=>{const li=e.target.closest("li");if(li)showWork(+li.dataset.i)});
+showWork(0);
+
+/* process */
+const steps=[
+  {t:"Define",c:"Understand the people, the problem, and what a useful first result looks like.",o:"You keep: a shared direction"},
+  {t:"Design",c:"Make the experience tangible. Test the important decisions before building around them.",o:"You keep: a working prototype"},
+  {t:"Build",c:"Bring design and engineering together in focused, reviewable releases.",o:"You keep: software you can use"},
+  {t:"Improve",c:"Learn from real use and decide what deserves attention next.",o:"You keep: a considered next step"}
+];
+$("#acc").innerHTML=steps.map((s,i)=>'<button class="st s'+(i+1)+'" aria-expanded="'+(i===0)+'"><span class="nm">'+esc(s.t)+'</span><span class="in"><h3>'+esc(s.t)+"</h3><span></span><span><p>"+esc(s.c)+"</p><small>"+esc(s.o)+"</small></span></span></button>").join("");
+$("#acc").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;document.querySelectorAll(".st").forEach(x=>x.setAttribute("aria-expanded",x===b))});
+
+/* faq */
+const faqs=[
+  ["What does WUSLA do?","WUSLA is an independent software studio in Kerala, India. We design and build web applications, mobile apps, desktop software and business websites for companies, and we make products of our own, starting with Hams."],
+  ["What is Hams?","Hams is our free voice-typing app for Mac. Hold a key, talk, and clean text appears in the app you were using. The speech model runs on your Mac. An Android keyboard is coming soon to Google Play. More at hams.wusla.co."],
+  ["Who owns the code and designs?","You do. Everything we make for you, including the source code, designs and accounts, is yours. We don't build in ways that make you depend on us."],
+  ["Where is WUSLA based, and who do you work with?","We are based in Kerala, India, and work with companies in Kerala and further afield, remotely, in English or Malayalam."],
+  ["What can you build?","Web platforms and web apps, iOS and Android apps, desktop software for macOS, Windows and Linux, business and brand websites, and the product and UX design behind all of them."],
+  ["How does a project start?","You tell us what you have today: an idea, designs, a live product or an old system. We reply with questions, then a short plan of what the first stage would produce."],
+  ["Can we stop after one stage?","Yes. Every stage ends with something you keep: a direction, a prototype, working software or a plan. You decide whether to go on."]
+];
+$("#fq").innerHTML=faqs.map((f,i)=>'<details name="faq"'+(i===0?" open":"")+"><summary>"+esc(f[0])+'<span class="pm" aria-hidden="true"></span></summary><p>'+esc(f[1])+"</p></details>").join("");
+
+/* contact */
+$("#cf").addEventListener("submit",e=>{e.preventDefault();const v=$("#em").value.trim();$("#ok").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Thanks. On the live site this opens the project brief with "+v+" already filled in.":"That email doesn't look complete yet."});
+
+/* design system */
+function lum(h){const n=h.replace("#","");return[0,2,4].map(i=>parseInt(n.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0)}
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};
+const sw=[
+  ["Deep emerald","#0A3B2A","#F4F3EC","Arrival and the footer",14],
+  ["Emerald","#0E5138","#F4F3EC","From the logo; the studio, buttons on light ground",10],
+  ["Mint","#8EE3B1","#0C110E","Actions on dark ground; shared with Hams",3],
+  ["Paper","#F6F5F0","#0C110E","Start, work, process and questions",42],
+  ["Ink","#0C110E","#F4F3EC","Hams, services and contact",30],
+  ["Kasavu gold","#D4B062","#0C110E","Live dots and the clock's colon, nothing else",1]
+];
+$("#sw").innerHTML=sw.map(s=>'<div style="background:'+s[1]+";color:"+s[2]+'"><b>'+esc(s[0])+"</b><span>"+s[1]+" · text "+cr(s[1],s[2])+":1<br>"+esc(s[3])+"</span></div>").join("");
+$("#share").innerHTML=sw.map(s=>'<div title="'+esc(s[0])+'" style="flex:'+s[4]+";background:"+s[1]+'"></div>').join("");
+const seq=[["deep","Hero"],["paper","Start"],["hams","Hams"],["paper","Work"],["ink","Services"],["paper2","Process"],["em","Studio"],["paper","FAQ"],["ink","Contact"],["deep","Footer"]];
+$("#seq").innerHTML=seq.map(s=>'<div style="background:'+chap[s[0]][0]+";color:"+chap[s[0]][1]+'">'+s[1]+"</div>").join("");
+const nm={deep:"deep emerald",em:"emerald",hams:"Hams ink",ink:"ink",paper:"paper",paper2:"warm paper"};
+const map=[
+  ["Home","/","deep","Say what WUSLA is, show Hams and live work, start a conversation"],
+  ["Hams","/products/hams","hams","Introduce Hams on wusla.co and link to hams.wusla.co"],
+  ["Work","/work","paper","All four client projects with live status"],
+  ["Case study ×4","/work/bewingo-india …","paper","Problem, decisions, build, stack, live link; replaces /portfolio/*"],
+  ["Services","/services","ink","The five kinds of software, linked"],
+  ["Service pages ×5","/services/web-applications …","ink","One search intent each (see the SEO plan)"],
+  ["Studio","/studio","em","Who we are, how we work, Kerala; replaces /company"],
+  ["Start a project","/start","paper","The brief form, pre-filled from the homepage"],
+  ["Open source","/open-source","paper2","Public repositories, prerendered; replaces /projects"]
+];
+$("#map").innerHTML=map.map(m=>'<tr><td data-l="Page">'+esc(m[0])+'</td><td data-l="URL">'+esc(m[1])+'</td><td data-l="Opens on"><span class="chip" style="background:'+chap[m[2]][0]+'"></span>'+esc(nm[m[2]])+'</td><td data-l="Job">'+esc(m[3])+"</td></tr>").join("");
+
+/* seo */
+const audit=[
+  ["h","llms.txt, the homepage FAQ and the Applications page say all three of WUSLA's applications are private, but Hams is public at hams.wusla.co.","Name Hams everywhere, link the subdomain, and say two remain private. AI tools repeat whatever llms.txt says."],
+  ["h","The share image is the 512px square logo with a small Twitter card, so every shared link shows a tiny logo.","A 1200×630 image per page (case studies use their screenshot, Hams its own) and summary_large_image."],
+  ["h","The home title and H1, \"Software people keep using\", contain no service or place words.","Title \"WUSLA · Software studio in Kerala, India\"; keep a brand line as the H1 and put the plain description in the first paragraph."],
+  ["h","One /capabilities page covers web, mobile, desktop and design, so no page can rank for any of them.","Five service pages, each with its own copy, FAQ and Service schema."],
+  ["h","Case studies are thin: a three-item focus list and two short paragraphs.","500–900 words each: the problem, the decisions, what was built, the stack, the live link. No invented metrics."],
+  ["h","The schema's sameAs lists twitter.com/wusla and linkedin.com/company/wusla.","Confirm both are WUSLA's; remove any that aren't."],
+  ["m","Five reference PNGs (about 8 MB) in public/assets are not used by any page but are deployed and crawlable.","Delete them or move them to docs/."],
+  ["m","Four font families load, and the build stalls when Google Fonts can't be reached.","One self-hosted family, three weights, the 800 weight preloaded."],
+  ["m","/projects isn't prerendered and fetches GitHub in the browser, so crawlers may see an empty page.","Fetch at build time and prerender."],
+  ["m","FAQPage schema is on the homepage only.","A visible FAQ on every service, product and case-study page."],
+  ["m","Separate JSON-LD blocks with no @id linking them, and no SoftwareApplication for Hams.","One @graph with stable @ids (below)."],
+  ["m","The pinned horizontal work rail: in my check, two cards showed blank while I scrolled, and scroll hijacking hurts INP on phones.","The new work index has no scroll hijack."],
+  ["l","html lang is \"en\" while the schema says \"en-IN\".","Use en-IN in both."],
+  ["l","theme-color is #FBFBEA, the old cream.","Deep emerald #0A3B2A."],
+  ["l","The sitemap has no lastmod dates.","Add lastmod from the content files."]
+];
+const pl={h:["p-h","High"],m:["p-m","Medium"],l:["p-l","Low"]};
+$("#audit").innerHTML=audit.map(a=>'<tr><td data-l="Priority"><span class="pri '+pl[a[0]][0]+'">'+pl[a[0]][1]+'</span></td><td data-l="Found">'+esc(a[1])+'</td><td data-l="Fix">'+esc(a[2])+"</td></tr>").join("");
+const kw=[
+  ["Home","software company in Kerala; WUSLA","WUSLA · Software studio in Kerala, India"],
+  ["Hams on wusla.co","free voice typing for Mac; offline dictation Mac","Hams by WUSLA · Free voice typing for Mac"],
+  ["Web applications","web application development Kerala","Web application development in Kerala · WUSLA"],
+  ["Mobile apps","mobile app development Kerala","Mobile app development in Kerala · WUSLA"],
+  ["Business websites","business website design Kerala; export website","Business website design in Kerala · WUSLA"],
+  ["Desktop software","desktop app development India","Desktop software development · WUSLA"],
+  ["Product and UX design","UI UX design studio Kerala","Product and UX design in Kerala · WUSLA"],
+  ["Case studies","[client] website; spice export website design","BeWingo India: spice export website · WUSLA"],
+  ["Studio","about WUSLA; software studio Kerala","About WUSLA, a studio in Kerala"]
+];
+$("#kw").innerHTML=kw.map(k=>'<tr><td data-l="Page">'+esc(k[0])+'</td><td data-l="Intent">'+esc(k[1])+'</td><td data-l="Title">'+esc(k[2])+"</td></tr>").join("");
+const tech=[
+  ["Core Web Vitals","LCP under 2.5 s, INP under 200 ms, CLS under 0.1","Text hero, one font family, no GSAP, explicit image sizes"],
+  ["Images","WebP or AVIF, under 150 KB above the fold","Run screenshots through sharp at build; lazy-load below the fold"],
+  ["Titles and descriptions","Unique per page; titles under 60 characters, descriptions 140–160","Set in each page's useSeoMeta from the content files"],
+  ["Canonicals and redirects","One URL per page","301 /portfolio/* → /work/*, /company → /studio, /projects → /open-source"],
+  ["Sitemap","Every page, with lastmod","@nuxtjs/sitemap fed from content files"],
+  ["Robots and AI crawlers","Explicit allow list","@nuxtjs/robots naming GPTBot, ClaudeBot, PerplexityBot, Google-Extended"],
+  ["Accessibility","WCAG 2.2 AA","Contrast checked per chapter, 44px targets, visible focus, reduced motion"],
+  ["Monitoring","Weekly look, monthly review","Search Console and Bing Webmaster Tools for both domains, Cloudflare Web Analytics"]
+];
+$("#tech").innerHTML=tech.map(t=>'<tr><td data-l="Area">'+esc(t[0])+'</td><td data-l="Target">'+esc(t[1])+'</td><td data-l="How">'+esc(t[2])+"</td></tr>").join("");
+const ld={"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":"https://wusla.co/#org","name":"WUSLA","alternateName":"WUSLA Software","url":"https://wusla.co/","logo":"https://wusla.co/assets/wusla_square.png","description":"WUSLA is an independent software studio in Kerala, India, building web applications, mobile apps, desktop software and business websites, and its own products, starting with Hams.","email":"hello@wusla.co","address":{"@type":"PostalAddress","addressRegion":"Kerala","addressCountry":"IN"},"knowsLanguage":["en","ml"],"sameAs":["https://github.com/wusla-org"]},
+  {"@type":"WebSite","@id":"https://wusla.co/#site","url":"https://wusla.co/","name":"WUSLA","inLanguage":"en-IN","publisher":{"@id":"https://wusla.co/#org"}},
+  {"@type":"SoftwareApplication","@id":"https://hams.wusla.co/#app","name":"Hams","url":"https://hams.wusla.co/","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 12 or later","description":"Free voice typing for Mac. Hold a key, talk, and clean text appears at your cursor. Speech is recognised on your Mac.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://wusla.co/#org"}},
+  {"@type":"Service","@id":"https://wusla.co/services/mobile-apps#service","name":"Mobile app development","provider":{"@id":"https://wusla.co/#org"},"areaServed":"Worldwide"},
+  {"@type":"CreativeWork","@id":"https://wusla.co/work/bewingo-india#work","name":"BeWingo India","url":"https://wusla.co/work/bewingo-india","creator":{"@id":"https://wusla.co/#org"},"about":"Brand and export website for Kerala spices","sameAs":"https://bewingoindia.com/"}
+]};
+$("#ld").textContent=JSON.stringify(ld,null,2);
+$("#cpy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText($("#ld").textContent);e.target.textContent="Copied"}catch(err){e.target.textContent="Select the code and copy it"}});
+
+/* views */
+const views=["home","system","seo"];
+function route(){
+  const h=location.hash.slice(1);
+  const v=views.includes(h)?h:h.startsWith("sys-")?"system":h.startsWith("seo-")?"seo":"home";
+  for(const x of views)$("#v-"+x).classList.toggle("on",x===v);
+  document.querySelectorAll(".cbar a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(views.includes(h))scrollTo(0,0);
+  if(v==="home"){placeInd();paintHeader()}
+}
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>

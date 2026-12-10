@@ -1,77 +1,63 @@
 <script setup lang="ts">
 import HomeHero from "~/components/home/HomeHero.vue";
-import HomeProof from "~/components/home/HomeProof.vue";
-import HomeChapter from "~/components/home/HomeChapter.vue";
+import HomeStart from "~/components/home/HomeStart.vue";
+import HomeHams from "~/components/home/HomeHams.vue";
 import HomeWork from "~/components/home/HomeWork.vue";
-import HomeCapabilities from "~/components/home/HomeCapabilities.vue";
-import HomeApplications from "~/components/home/HomeApplications.vue";
-import HomeProcess from "~/components/home/HomeProcess.vue";
-import HomeFaq from "~/components/home/HomeFaq.vue";
 import { siteFaqs } from "~~/content/faq";
+import { DESCRIPTION } from "~~/content/site";
 
-useSeoMeta({
-  title: "Software people keep using",
-  description:
-    "WUSLA is a software studio in Kerala building web, mobile and desktop products. Four client projects live, with their real addresses.",
+
+usePageSeo({
+  title: "WUSLA · Software studio in Kerala, India",
+  absoluteTitle: true,
+  description: "WUSLA is an independent software studio in Kerala, India, building web, mobile and desktop software, and Hams, a free voice-typing app for Mac.",
 });
-
-/* Opts body into the cream ground. Nuxt removes the class again on
-   navigation to a route that does not ask for it. */
-useHead({ bodyAttrs: { class: "w-body" } });
-
-/* HomeFaq renders every question below as visible copy, so the FAQPage
-   markup describes content a visitor can actually read rather than data
-   invisibly attached to the page. */
-useHead({
-  script: [{
-    type: "application/ld+json",
-    innerHTML: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: siteFaqs.map(faq => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    }),
-  }],
-});
+useSchema([{ "@type": "WebPage", "@id": "https://wusla.co/#home", url: "https://wusla.co/", name: "WUSLA", description: DESCRIPTION, isPartOf: { "@id": "https://wusla.co/#site" }, about: { "@id": "https://wusla.co/#org" } }]);
 </script>
 
 <template>
-  <div class="w-page">
+  <div>
     <HomeHero />
-
-    <HomeProof />
-
-    <HomeChapter
-      :lines="[
-        { text: 'A product isn\'t finished' },
-        { text: 'when it runs. It\'s finished' },
-        { text: 'when someone reaches', italic: true },
-        { text: 'for it again.', italic: true },
-      ]"
-    />
-
+    <HomeStart />
+    <HomeHams />
     <HomeWork />
 
-    <HomeCapabilities />
-
-    <HomeApplications />
-
-    <HomeProcess />
-
-    <HomeFaq />
-
-    <HomeChapter
-      id="contact"
-      center
-      :lines="[{ text: 'Tell us' }, { text: 'what needs to move.', italic: true }]"
-    >
-      <div class="w-contact-actions">
-        <NuxtLink to="/start" class="w-btn">Start a project</NuxtLink>
-        <a class="w-link-bone" href="mailto:hello@wusla.co">hello@wusla.co</a>
+    <section class="ch c-ink" aria-labelledby="sv-h">
+      <div class="g">
+        <div class="sv-h rv">
+          <h2 id="sv-h" class="h2-s">What we build.</h2>
+          <p>Five kinds of software, one team from the first decision to the release.</p>
+          <p style="margin-top: 20px"><NuxtLink class="tl" to="/services">All services</NuxtLink></p>
+        </div>
+        <ServiceTiles />
       </div>
-    </HomeChapter>
+    </section>
+
+    <section class="ch c-paper2" aria-labelledby="pr-h">
+      <div class="g">
+        <h2 id="pr-h" class="h2 pr-h rv">How the work moves.</h2>
+        <p class="lead pr-p rv">Four stages, each ending in something you can hold. You can stop after any of them and keep what was made.</p>
+        <ProcessAccordion class="rv" />
+      </div>
+    </section>
+
+    <section class="ch c-em" aria-labelledby="sd-h">
+      <div class="g">
+        <StudioClock class="sd-clock rv" />
+        <div class="sd-t rv">
+          <h2 id="sd-h" class="h2-s">Made in Kerala.</h2>
+          <p>A small, independent studio. The people who talk to you are the people who build your software.</p>
+          <ul class="facts">
+            <li>Based in Kerala, India</li>
+            <li>We work in English and Malayalam</li>
+            <li>Your code and designs are yours</li>
+            <li>Open source at <NuxtLink to="/open-source">github.com/wusla-org</NuxtLink></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <FaqSection :faqs="siteFaqs" />
+    <ContactBand />
   </div>
 </template>

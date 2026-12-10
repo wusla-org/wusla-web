@@ -1,71 +1,32 @@
 <script setup lang="ts">
-import WRevealLines from "~/components/WRevealLines.vue";
-import WReveal from "~/components/WReveal.vue";
+import { addresses } from "~~/content/site";
 
-const stage = ref<HTMLElement | null>(null);
-
-/**
- * The site opens out as you scroll into it. Only `scale` animates:
- * growing the frame by animating width would force layout on every
- * scroll frame. transform-origin is the top edge (set in CSS) so it
- * unfolds downward instead of drifting up under the headline.
- */
-useScrollTimeline(stage, ({ gsap }) => {
-  gsap.fromTo(
-    stage.value!,
-    { scale: 0.84 },
-    {
-      scale: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: stage.value!,
-        start: "top 92%",
-        end: "top 24%",
-        scrub: 0.5,
-        invalidateOnRefresh: true,
-      },
-    },
-  );
-});
+const t = useKeralaTime();
 </script>
 
 <template>
-  <section class="w-shell w-shell-wide w-hero">
-    <p class="w-eyebrow" translate="no">WUSLA Software Studio</p>
-
-    <WRevealLines
-      as="h1"
-      class="w-hero-title"
-      immediate
-      :lines="[{ text: 'Software people' }, { text: 'keep using.', italic: true }]"
-    />
-
-    <WReveal as="div" :delay="0.35" :y="18">
-      <p class="w-lede">A studio in Kerala building web, mobile and desktop products worth returning to.</p>
-      <NuxtLink to="/start" class="w-btn w-btn-solid">Start a project</NuxtLink>
-      <p class="w-fine">Four projects live today. One is archived, and we say so.</p>
-    </WReveal>
-
-    <div class="w-stage">
-      <div ref="stage" class="w-stage-frame">
-        <div class="w-chrome">
-          <span class="w-dots" aria-hidden="true"><i /><i /><i /></span>
-          <span class="w-chrome-url" translate="no">bewingoindia.com</span>
-        </div>
-        <div class="w-stage-shot">
-          <img
-            src="/assets/work/bewingo-india.webp"
-            alt="The BeWingo India website we built, showing the Kerala spice product catalogue."
-            width="1200"
-            height="750"
-            fetchpriority="high"
-          >
+  <section class="ch c-deep hero" aria-labelledby="hero-h">
+    <h1 id="hero-h"><span class="l1">Made to</span><span class="l2">be used.</span></h1>
+    <div class="hero-foot">
+      <p class="hero-clock">
+        <span class="dot" aria-hidden="true" />
+        <template v-if="t.ready">It's <b>{{ t.hour }}:{{ t.minute }} {{ t.ap }}</b> on {{ t.day }} in Kerala.</template>
+        <template v-else>Kerala, India</template>
+      </p>
+      <div class="hero-say">
+        <p>WUSLA is an independent software studio in Kerala, India. We design and build web, mobile and desktop software, including Hams, our own voice-typing app.</p>
+        <div class="acts">
+          <NuxtLink class="btn" to="/start">Start a project <span class="ar" aria-hidden="true">→</span></NuxtLink>
+          <NuxtLink class="tl" to="/products/hams">Meet Hams</NuxtLink>
         </div>
       </div>
-      <p class="w-fine w-stage-cap">
-        BeWingo India, built by WUSLA.
-        <a class="w-link" href="https://bewingoindia.com/" target="_blank" rel="noopener">Open the real thing</a>
-      </p>
+    </div>
+    <div class="mq" aria-hidden="true">
+      <div v-for="n in 2" :key="n" class="mq-t">
+        <template v-for="r in 2" :key="r">
+          <template v-for="(a, i) in addresses" :key="a"><b v-if="i === 0">{{ a }}</b><span v-else>{{ a }}</span></template>
+        </template>
+      </div>
     </div>
   </section>
 </template>
