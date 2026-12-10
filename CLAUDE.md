@@ -38,7 +38,7 @@ design. Avoid "dedicated team / monthly contract / freelance agency" framing.
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `app/pages/index.vue` | `home/HomeHero` → `HomeStart` → `HomeHams` → `HomeWork` → `ServiceTiles` → `ProcessAccordion` → `FaqSection` → `ContactBand` |
+| `/` | `app/pages/index.vue` | Hams first: `home/HomeLaunch` (hero, demo, countdown) → `HomeHams` (how it works, Android, privacy) → `HomeStudio` ("Made to be used.") → `HomeWork` → `ServiceTiles` → `HomeStart` → `FaqSection` → `ContactBand` |
 | `/products/hams` | `app/pages/products/hams.vue` | Hams, the studio's voice-typing app (coming soon) |
 | `/work`, `/work/[slug]` | `app/pages/work/` | Client case studies from `content/work.ts` |
 | `/services`, `/services/[slug]` | `app/pages/services/` | One page per service from `content/services.ts` |
@@ -56,7 +56,21 @@ sitemap `urls`.
 `?email`, `?stage` or `?service` must be applied in `onMounted`, not in setup.
 
 `app/layouts/default.vue` wraps every page in `#top` with the skip link,
-`SiteHeader` and `SiteFooter`.
+`LaunchBar`, `SiteHeader` and `SiteFooter`. The header's button is "Get
+Hams" (→ `/products/hams#get`); "Start a project" is a nav link.
+
+### The Hams launch
+
+Hams launches on Mac and Android on **16 December 2026**. The single
+source is `launch` in `content/products.ts` (`at` is midnight in Kerala,
+`+05:30`). `useLaunch()` drives the home countdown, the Hams page chip and
+`LaunchBar` (the mint line above the header on every page except `/` and
+`/products/hams`). From `launch.at` they switch to "Out now" in the browser
+by themselves, and `hams.platformsLaunched` replaces `hams.platforms`.
+Prerendered HTML, `llms.txt` and JSON-LD still say "launching" until the
+site is rebuilt, so redeploy once on launch day. When the Google Play URL is
+known, set `hams.androidUrl` (it points at `hams.wusla.co/#android` until
+then).
 
 ### Content
 
@@ -65,10 +79,10 @@ and so do the schema, `llms.txt` and the share images:
 
 - `site.ts`: URL, `@id`s, email, nav, address, `CHECKED` (the date facts
   were last verified, used as sitemap `lastmod`).
-- `products.ts`: Hams. Every fact comes from https://hams.wusla.co (free
-  with email sign-in; macOS 12+ on Apple Silicon and Intel; Android keyboard
-  coming to Google Play; Windows in progress). Re-check there before
-  changing anything.
+- `products.ts`: Hams and its launch. Facts come from https://hams.wusla.co
+  (free with email sign-in; macOS 12+ on Apple Silicon and Intel; Android
+  keyboard on Google Play from launch day; Windows in progress) and the
+  launch date from the WUSLA team. Re-check before changing anything.
 - `work.ts`: four real client projects. PG Campus is archived (its demo was
   offline when checked).
 - `services.ts`, `studio.ts`, `faq.ts`.
@@ -113,8 +127,9 @@ also emits the BreadcrumbList.
 ### Motion
 
 CSS only. Scroll reveals use scroll-driven animations on a `view()`
-timeline: `.rv` lifts in and `.zm` scales in. The home hero uses `rise`; inner
-page heads use `rise-px`. Everything has a `prefers-reduced-motion` fallback
+timeline: `.rv` lifts in and `.zm` scales in. The home launch hero and inner
+page heads animate as whole blocks with `rise-px` (never per line, so a
+heading can't overlap the text under it mid-animation). Everything has a `prefers-reduced-motion` fallback
 that leaves content fully visible (the tests check this). `HamsDemo.vue`
 loops a typing demo, server-renders its finished state, and swaps Play/Pause
 for a "Next example" button under reduced motion.

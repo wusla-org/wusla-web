@@ -1,22 +1,41 @@
 /** WUSLA's own products. Facts here must match hams.wusla.co word for word in meaning. */
 export interface Platform { name: string; status: string; live: boolean }
 
+/** The Hams launch: Mac and Android together. The site switches from the
+ *  countdown to "out now" by itself at this moment (midnight in Kerala). */
+export const launch = {
+  at: "2026-12-16T00:00:00+05:30",
+  date: "16 December 2026",
+  short: "16 December",
+  what: "Mac and Android",
+};
+export const isLaunched = (now = Date.now()) => now >= Date.parse(launch.at);
+
 export const hams = {
   name: "Hams",
   id: "https://hams.wusla.co/#app",
   url: "https://hams.wusla.co/",
   installGuide: "https://hams.wusla.co/install-guide",
+  download: "https://hams.wusla.co/download",
+  /** Until the Play listing URL is known, Android visitors go to the Android part of hams.wusla.co, which links to it on launch day. */
+  androidUrl: "https://hams.wusla.co/#android",
+  installCommand: "curl -fsSL https://hams.wusla.co/install | bash",
   icon: "/assets/hams-icon.png",
   tagline: "You talk. Hams types.",
-  oneLine: "Hams is a free voice-typing app for Mac by WUSLA. Hold a key, talk, and clean text appears in the app you were using.",
+  oneLine: "Hams is a free voice-typing app for Mac and Android by WUSLA. Hold a key, talk, and clean text appears in the app you were using.",
   description:
     "Hold a key on your Mac and talk. Hams writes it clean, without the ums, straight into the app you were in. The speech model runs on your Mac, so your voice stays with you.",
   meaning: "Hams (همس) is Arabic for a whisper.",
   requirements: "macOS 12 or later, Apple Silicon and Intel",
   price: "Free, with an email sign-in",
   platforms: [
+    { name: "Mac", status: "Free download, ready now", live: true },
+    { name: "Android keyboard", status: "On Google Play from 16 December", live: false },
+    { name: "Windows", status: "In progress", live: false },
+  ] as Platform[],
+  platformsLaunched: [
     { name: "Mac", status: "Free download", live: true },
-    { name: "Android keyboard", status: "Coming soon to Google Play", live: false },
+    { name: "Android keyboard", status: "Free on Google Play", live: true },
     { name: "Windows", status: "In progress", live: false },
   ] as Platform[],
   steps: [
@@ -32,7 +51,7 @@ export const hams = {
     { title: "Voice commands", copy: "Say “scratch that”, “new line” or “new paragraph”, or a snippet's name to insert saved text." },
   ],
   android:
-    "On Android, Hams is a keyboard. Switch to it in any app, hold the mic and speak, and clean text is written where your cursor is. A speech pack downloads once, then dictation works offline. It is being tested on Google Play now.",
+    "On Android, Hams is a keyboard. Switch to it in any app, hold the mic and speak, and clean text is written where your cursor is. A speech pack downloads once, then dictation works offline. Free, and the same account as the Mac.",
   privacy: [
     { what: "Your voice", where: "Stays on your Mac, unless you choose Hams cloud" },
     { what: "Speech model", where: "Downloaded once, then used offline" },
@@ -40,11 +59,12 @@ export const hams = {
     { what: "Account", where: "Your email and devices. Nothing you say" },
   ],
   faqs: [
-    { question: "What is Hams?", answer: "Hams is a free voice-typing app for Mac made by WUSLA. Hold a key, talk, and Hams writes clean text, without the ums and false starts, into the app you were using." },
+    { question: "What is Hams?", answer: "Hams is a free voice-typing app for Mac and Android made by WUSLA. Hold a key, talk, and Hams writes clean text, without the ums and false starts, into the app you were using." },
+    { question: "When does Hams launch?", answer: "Hams launches on Mac and Android on 16 December 2026. The Mac app is already free to download from hams.wusla.co; the Android keyboard arrives on Google Play on launch day." },
     { question: "What does Hams cost?", answer: "Hams is free. It asks for an email sign-in so your settings and devices stay together." },
     { question: "Which Macs does Hams run on?", answer: "macOS 12 or later, on Apple Silicon and Intel Macs." },
     { question: "Does Hams work offline?", answer: "Yes. The Whisper speech model runs on your Mac, so once it is downloaded and you are signed in, dictation works without a connection. If you would rather not download the model, you can choose Hams cloud instead." },
-    { question: "Is there an Android app?", answer: "Yes, as a keyboard. Hams for Android is being tested on Google Play now and will be linked from hams.wusla.co the day it is public." },
+    { question: "Is there an Android app?", answer: "Yes, as a keyboard. Hams for Android launches on Google Play on 16 December 2026, the same day as the Mac launch, and is linked from hams.wusla.co." },
     { question: "Is Hams available for Windows?", answer: "A Windows version is in progress. There is no release date yet." },
   ],
   demos: [

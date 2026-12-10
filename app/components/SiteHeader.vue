@@ -70,16 +70,18 @@ onBeforeUnmount(() => {
     <nav aria-label="Main">
       <ul class="hd-nav">
         <li v-for="link in nav" :key="link.to"><NuxtLink :to="link.to">{{ link.label }}</NuxtLink></li>
+        <li><NuxtLink to="/start">Start a project</NuxtLink></li>
       </ul>
     </nav>
-    <NuxtLink to="/start" class="btn">Start a project</NuxtLink>
+    <NuxtLink to="/products/hams#get" class="btn">Get Hams</NuxtLink>
     <button ref="menuButton" class="mb" type="button" :aria-expanded="open" aria-controls="mobile-navigation" @click="open = !open">
       {{ open ? "Close" : "Menu" }}
     </button>
     <nav v-if="open" id="mobile-navigation" class="mpanel" aria-label="Mobile navigation">
       <NuxtLink v-for="link in nav" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
       <NuxtLink to="/open-source">Open source</NuxtLink>
-      <NuxtLink to="/start" class="btn">Start a project</NuxtLink>
+      <NuxtLink to="/start">Start a project</NuxtLink>
+      <NuxtLink to="/products/hams#get" class="btn">Get Hams</NuxtLink>
     </nav>
   </header>
 </template>

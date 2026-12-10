@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import { addresses } from "~~/content/site";
+import { privateApps } from "~~/content/products";
 
 const t = useKeralaTime();
 </script>
 
 <template>
-  <section class="ch c-deep hero" aria-labelledby="hero-h">
-    <h1 id="hero-h"><span class="l1">Made to</span><span class="l2">be used.</span></h1>
+  <section class="ch c-deep hero" aria-labelledby="studio-h">
+    <p class="hero-k rv">Hams is made by WUSLA</p>
+    <h2 id="studio-h" class="rv"><span class="l1">Made to</span> <span class="l2">be used.</span></h2>
     <div class="hero-foot">
-      <p class="hero-clock">
+      <p class="hero-clock rv">
         <span class="dot" aria-hidden="true" />
         <template v-if="t.ready">It's <b>{{ t.hour }}:{{ t.minute }} {{ t.ap }}</b> on {{ t.day }} in Kerala.</template>
         <template v-else>Kerala, India</template>
       </p>
-      <div class="hero-say">
-        <p>WUSLA is an independent software studio in Kerala, India. We design and build web, mobile and desktop software, including Hams, our own voice-typing app.</p>
+      <div class="hero-say rv">
+        <p>WUSLA is an independent software studio in Kerala, India. Hams is the first of our own products, and {{ privateApps === 2 ? "two more are" : `${privateApps} more are` }} in private development. We also design and build web, mobile and desktop software for other companies.</p>
         <div class="acts">
           <NuxtLink class="btn" to="/start">Start a project <span class="ar" aria-hidden="true">→</span></NuxtLink>
-          <NuxtLink class="tl" to="/products/hams">Meet Hams</NuxtLink>
+          <NuxtLink class="tl" to="/work">See our client work</NuxtLink>
         </div>
       </div>
     </div>

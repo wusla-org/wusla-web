@@ -40,8 +40,22 @@ await out("default", sharp(Buffer.from(card({ bg: C.deep, fg: C.bone, accent: C.
 
 // Hams: dark ground, the real app icon, the tagline.
 const icon = await sharp("public/assets/hams-icon.png").resize(150, 150).toBuffer();
-await out("hams", sharp(Buffer.from(card({ bg: C.hams, fg: C.bone, accent: C.mint, lines: ["You talk.", "Hams types."], size: 132, sub: "Hams by WUSLA · Free voice typing for Mac" })))
+await out("hams", sharp(Buffer.from(card({ bg: C.hams, fg: C.bone, accent: C.mint, lines: ["You talk.", "Hams types."], size: 132, sub: "Hams · Free voice typing for Mac and Android" })))
   .composite([{ input: icon, left: W - 72 - 150, top: 72 }]));
+
+// Home: the launch.
+const { launch } = await import("../content/products.ts");
+const launchCard = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${C.hams}"/>
+  <rect x="72" y="72" width="${(`Launching ${launch.short} · Mac and Android`).length * 12.4 + 64}" height="48" fill="${C.mint}" opacity=".14"/>
+  <circle cx="96" cy="96" r="8" fill="${C.mint}"/>
+  <text x="116" y="105" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="24" fill="${C.mint}">${esc(`Launching ${launch.short} · Mac and Android`)}</text>
+  <text x="72" y="280" ${font} font-size="140" letter-spacing="-6" fill="${C.mint}">You talk.</text>
+  <text x="72" y="410" ${font} font-size="140" letter-spacing="-6" fill="${C.bone}">Hams types.</text>
+  <rect x="72" y="${H - 104}" width="1056" height="2" fill="${C.bone}" opacity=".18"/>
+  <circle cx="81" cy="${H - 60}" r="9" fill="${C.gold}"/>
+  <text x="102" y="${H - 50}" ${font} font-size="30" letter-spacing="-1" fill="${C.bone}">WUSLA</text>
+  <text x="222" y="${H - 50}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" fill="${C.bone}" opacity=".75">Free voice typing · hams.wusla.co</text></svg>`;
+await out("launch", sharp(Buffer.from(launchCard)).composite([{ input: icon, left: W - 72 - 150, top: 220 }]));
 
 for (const s of services) {
   const [bg, fg, accent] = chapterBg[s.chapter];

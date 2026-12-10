@@ -107,12 +107,51 @@ test('home is complete without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Made to be used.' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Start a project' }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Meet Hams' }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'You talk. Hams types.' })).toBeVisible();
+  await expect(page.locator('main').getByRole('link', { name: 'Download for Mac' }).first()).toHaveAttribute('href', 'https://hams.wusla.co/download');
+  await expect(page.getByText('Launching 16 December on Mac and Android').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Start a project' }).first()).toBeAttached();
   // The work list is server-rendered, not fetched after load.
   for (const [path] of work) await expect(page.locator(`main a[href="${path}"]`).first()).toBeAttached();
   await context.close();
+});
+
+test('before launch the home page counts down to 16 December', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T12:00:00+05:30'));
+  await page.goto('/');
+  const timer = page.getByRole('timer');
+  await expect(timer).toBeVisible();
+  await expect(timer).toHaveAttribute('aria-label', '1 days, 12 hours and 0 minutes until Hams launches');
+  await expect(page.locator('main').getByRole('link', { name: 'Get it on Android' })).toHaveCount(0);
+});
+
+test('from midnight on 16 December in Kerala the site says Hams is out', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-16T00:00:01+05:30'));
+  await page.goto('/');
+  await expect(page.getByText('Out now on Mac and Android').first()).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  await expect(page.locator('main').getByRole('link', { name: 'Get it on Android' }).first()).toBeVisible();
+  await page.goto('/work');
+  await expect(page.locator('.lb')).toContainText('Hams is out');
+});
+
+test('the launch line leads every page except the two that already lead with Hams', async ({ page }) => {
+  for (const path of ['/work', '/services', '/studio', '/start', services[0]!]) {
+    await page.goto(path);
+    await expect(page.locator('.lb'), path).toContainText('Hams launches 16 December');
+    await expect(page.locator('.lb'), path).toHaveAttribute('href', '/products/hams');
+  }
+  for (const path of ['/', '/products/hams']) {
+    await page.goto(path);
+    await expect(page.locator('.lb'), path).toHaveCount(0);
+  }
+});
+
+test('the header sends people to Hams', async ({ page }) => {
+  await page.goto('/work');
+  await page.locator('header.hd > .btn').click();
+  await expect(page).toHaveURL(/\/products\/hams#get$/);
+  await expect(page.locator('#get')).toBeInViewport();
 });
 
 test('scroll reveals leave nothing hidden when motion is reduced', async ({ page }) => {
@@ -190,6 +229,7 @@ test('crawler files list the site and welcome AI crawlers', async ({ request }) 
   const summary = await llms.text();
   expect(summary).toMatch(/^# WUSLA/);
   expect(summary).toContain('Hams');
+  expect(summary).toContain('Launch: Mac and Android, 16 December 2026');
   for (const [, name] of work) expect(summary).toContain(name);
 
   const full = await (await request.get('/llms-full.txt')).text();

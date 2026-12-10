@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
           <h2>Products</h2>
           <ul>
             <li><NuxtLink to="/products/hams">Hams</NuxtLink></li>
-            <li><a href="https://hams.wusla.co/" rel="noopener">Hams for Mac</a></li>
+            <li><a href="https://hams.wusla.co/download" rel="noopener">Download Hams for Mac</a></li>
           </ul>
         </div>
         <div>
