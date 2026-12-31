@@ -85,7 +85,7 @@ main:focus { outline: none; }
 .c-ny { background: #0A0912; color: var(--bone); --btn: #ECEBFF; --btn-ink: #0A0912; --soft: rgba(244, 243, 236, .7); }
 .ny { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 5vh, 56px); min-height: min(calc(100svh - 68px), 980px); padding-top: clamp(20px, 4vh, 40px); padding-bottom: clamp(32px, 5vh, 56px); background-image: radial-gradient(60% 55% at 50% 45%, #1C1A31, transparent 100%); }
 .ny > * { width: 100%; max-width: 1440px; margin-inline: auto; }
-.ny-k { text-align: right; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; font-size: var(--s-small); }
+.ny-k { text-align: right; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(.9375rem, .8rem + .5vw, 1.25rem); }
 .ny-yr { display: flex; align-items: center; justify-content: center; gap: 2%; }
 .ny-yr img:first-child { flex: 847 1 0; width: 0; }
 .ny-yr img:last-child { flex: 779 1 0; width: 0; }
