@@ -7,6 +7,7 @@ const palette: Record<string, [string, string, string, string]> = {
   "c-em": ["#0E5138", "#F4F3EC", "#8EE3B1", "#0C110E"],
   "c-hams": ["#0F1311", "#F4F3EC", "#8EE3B1", "#08261A"],
   "c-ink": ["#0C110E", "#F4F3EC", "#8EE3B1", "#0C110E"],
+  "c-ny": ["#0A0912", "#F4F3EC", "#ECEBFF", "#0A0912"],
   "c-paper": ["#F6F5F0", "#0C110E", "#0E5138", "#F4F3EC"],
   "c-paper2": ["#ECEAE2", "#0C110E", "#0E5138", "#F4F3EC"],
 };

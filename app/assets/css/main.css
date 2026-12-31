@@ -81,6 +81,26 @@ main:focus { outline: none; }
 .g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; max-width: 1440px; margin: 0 auto; }
 .full { grid-column: 1 / -1; }
 
+/* ---------- home: New Year 2027 ---------- */
+.c-ny { background: #0A0912; color: var(--bone); --btn: #ECEBFF; --btn-ink: #0A0912; --soft: rgba(244, 243, 236, .7); }
+.ny { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 5vh, 56px); min-height: min(calc(100svh - 68px), 980px); padding-top: clamp(20px, 4vh, 40px); padding-bottom: clamp(32px, 5vh, 56px); background-image: radial-gradient(60% 55% at 50% 45%, #1C1A31, transparent 100%); }
+.ny > * { width: 100%; max-width: 1440px; margin-inline: auto; }
+.ny-k { text-align: right; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; font-size: var(--s-small); }
+.ny-yr { display: flex; align-items: center; justify-content: center; gap: 2%; }
+.ny-yr img:first-child { flex: 847 1 0; width: 0; }
+.ny-yr img:last-child { flex: 779 1 0; width: 0; }
+.ny-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.ny-foot h2 { font-size: var(--s-head-2); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+@media (max-width: 700px) {
+  .ny-yr { flex-direction: column; gap: 12px; }
+  .ny-yr img:first-child, .ny-yr img:last-child { flex: none; width: min(100%, 52svh); }
+  .ny-yr img:last-child { width: min(92%, 47.8svh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-yr img { animation: rise-px 1s var(--ease) both; }
+  .ny-yr img:last-child { animation-delay: .1s; }
+}
+
 /* ---------- launch line ---------- */
 .lb { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding: 10px var(--m); background: var(--mint); color: var(--ink); font-size: var(--s-small); text-decoration: none; text-align: center; }
 .lb b { font-weight: 800; }
@@ -95,6 +115,7 @@ main:focus { outline: none; }
 #top:has(main > :first-child > .c-em:first-child) .hd { --hb: #0E5138; }
 #top:has(main > :first-child > .c-hams:first-child) .hd { --hb: #0F1311; --hai: #08261A; }
 #top:has(main > :first-child > .c-ink:first-child) .hd { --hb: #0C110E; }
+#top:has(main > :first-child > .c-ny:first-child) .hd { --hb: #0A0912; --ha: #ECEBFF; --hai: #0A0912; }
 #top:has(main > :first-child > .c-paper:first-child) .hd { --hb: #F6F5F0; --hi: #0C110E; --ha: #0E5138; --hai: #F4F3EC; }
 #top:has(main > :first-child > .c-paper2:first-child) .hd { --hb: #ECEAE2; --hi: #0C110E; --ha: #0E5138; --hai: #F4F3EC; }
 .wm { font-weight: 800; font-size: 1.5rem; letter-spacing: -.04em; text-decoration: none; }

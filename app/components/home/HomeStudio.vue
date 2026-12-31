@@ -12,11 +12,11 @@ const t = useKeralaTime();
     <div class="hero-foot">
       <p class="hero-clock rv">
         <span class="dot" aria-hidden="true" />
-        <template v-if="t.ready">It's <b>{{ t.hour }}:{{ t.minute }} {{ t.ap }}</b> on {{ t.day }} in Kerala.</template>
-        <template v-else>Kerala, India</template>
+        <template v-if="t.ready">It's <b>{{ t.hour }}:{{ t.minute }} {{ t.ap }}</b> on {{ t.day }} at the studio.</template>
+        <template v-else>Working with teams anywhere</template>
       </p>
       <div class="hero-say rv">
-        <p>WUSLA is an independent software studio in Kerala, India. Hams is the first of our own products, and {{ privateApps === 2 ? "two more are" : `${privateApps} more are` }} in private development. We also design and build web, mobile and desktop software for other companies.</p>
+        <p>WUSLA is an independent software studio. Hams is the first of our own products, and {{ privateApps === 2 ? "two more are" : `${privateApps} more are` }} in private development. We also design and build web, mobile and desktop software for other companies.</p>
         <div class="acts">
           <NuxtLink class="btn" to="/start">Start a project <span class="ar" aria-hidden="true">→</span></NuxtLink>
           <NuxtLink class="tl" to="/work">See our client work</NuxtLink>

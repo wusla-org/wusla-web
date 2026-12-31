@@ -14,7 +14,7 @@ withDefaults(defineProps<{ title?: string }>(), { title: "Tell us what needs to 
         <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254">
         <button class="btn" type="submit">Start <span class="ar" aria-hidden="true">→</span></button>
       </form>
-      <p class="after">We reply from Kerala, in English or Malayalam. Prefer to write first? <a :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>.</p>
+      <p class="after">We reply in English or Malayalam. Prefer to write first? <a :href="`mailto:${EMAIL}`">{{ EMAIL }}</a>.</p>
     </div>
   </section>
 </template>

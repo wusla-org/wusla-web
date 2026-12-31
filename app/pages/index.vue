@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HomeNewYear from "~/components/home/HomeNewYear.vue";
 import HomeLaunch from "~/components/home/HomeLaunch.vue";
 import HomeHams from "~/components/home/HomeHams.vue";
 import HomeStudio from "~/components/home/HomeStudio.vue";
@@ -22,6 +23,7 @@ useSchema([{ "@type": "WebPage", "@id": "https://wusla.co/#home", url: "https://
 
 <template>
   <div>
+    <HomeNewYear />
     <HomeLaunch />
     <LaunchTimeline />
     <HomeHams />
